@@ -10,14 +10,15 @@
 | E3 | 说话人历史状态 | 已判读 | `LEGAL-STATE-READY`；可进入固定第二遍 |
 | E4 | 固定第二遍与 speaker/global 消融 | 已判读 | 上下文敏感但 speaker-specific 未达门；需独立确认 |
 | E4-CF | 未见对话独立确认 | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`：+2.16 pp，低于 5 pp 实用效应门 |
-| E4-CF-MECH | 冻结结果机制审计 | 设计中 | 零模型解释收益/污染；只产生停止、单一固定策略或安全优先决策 |
+| E4-CF-MECH | 冻结结果机制审计 | 已判读 | 只保留 `speaker_wrong_disjoint` 固定策略假设；下一步先做零模型功效审计 |
+| E4-DISJOINT-POWER | 固定策略功效与 roster 审计 | 设计中 | 排除 299 个已见 dialogue，冻结 MDE、样本、预算与安全门；零模型 |
 | E5 | Training-free agent loop | 未放行 | E4-CF 未通过强效应门；先做冻结结果机制分析 |
 | E6 | 多会议确认与最差 speaker 检验 | 未放行 | E5 尚未放行；启动前需预注册样本量、MDE、CI 和多重检验 |
 
-当前证明只能写成条件命题：若存在一个控制策略在固定输入分布上降低预注册损失，且选择器不引入更大误选风险，则有限候选的迭代可单调改进到局部不动点。C-CTX、E3 和 E4-CF 已依次证明“模型会读取供给”“合法状态可构造”“speaker 路由存在小的额外收益”；但 E4-CF 的 +2.16 pp 低于预注册的 +5 pp 实用效应门，且 false-hint activation 仍需解释。因此下一步是可控供给机制审计，而不是直接堆叠多轮 loop。
+当前证明只能写成条件命题：若存在一个控制策略在固定输入分布上降低预注册损失，且选择器不引入更大误选风险，则有限候选的迭代可单调改进到局部不动点。C-CTX、E3 和 E4-CF 已依次证明“模型会读取供给”“合法状态可构造”“speaker 路由存在小的额外收益”。E4-CF-MECH 进一步只保留“不重叠时 speaker，否则 global”的单一假设，但它仍需独立确认；不能据此启动多轮 loop。
 
 形式化定义、Lean 风格定理和逐步实现接口见[完整研究计划](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/plans/2026-08-20-speaker-conditioned-transcription-optimization.md)。
 
 ## 2026-08-21 最近检查点
 
-下一步为 `E4-CF-MECH` 零模型探索性机制审计，目标是解释 +2.16 pp 路由收益与 109 次 false-hint activation。审计只读冻结输出，不能改变 E4-CF 判定；完成后只允许停止、注册一个固定策略、或转向安全拒绝三种决策。详见[明日工作计划](Work-Plan-2026-08-21)。
+`E4-CF-MECH` 已完成并判为 `PREREGISTER-ONE-FIXED-POLICY`。下一检查点是 `E4-DISJOINT-POWER` 零模型功效/roster 审计；必须排除 299 个已见 dialogue，并在任何模型接触前冻结 MDE、样本量、预算和安全门。详见[今日进展总结](Progress-2026-08-21)。

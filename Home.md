@@ -6,6 +6,7 @@
 
 - [2026-08-20 研究进展总结](Progress-2026-08-20)：今日完成事项、实验数字、证明边界与下一步。
 - [2026-08-21 工作计划](Work-Plan-2026-08-21)：明日零模型机制审计、验收物和禁止事项。
+- [2026-08-21 研究进展总结](Progress-2026-08-21)：机制审计结果、唯一候选策略与下一步。
 - [实验总表](Experiment-Registry)：当前完成度、结论和下一步。
 - [研究路线图](Research-Roadmap)：说话人条件专业转写的 E0–E6 路线。
 - [实验登记模板](Experiment-Template)：新实验开始和结束时必须填写的字段。
@@ -23,8 +24,8 @@
 
 ## 当前总判断
 
-合法 speaker state 已经证明可构造，且在 287 个未见对话上相对 wrong-speaker 呈现统计上为正的额外收益；但 +2.16 pp 未达到预注册的 +5 pp 实用效应门。正式状态为 `DIRECTIONAL-NOT-CONFIRMED`，agent loop 继续不放行。
+合法 speaker state 已经证明可构造，但 E4-CF 的 +2.16 pp 仍低于 +5 pp 正式门。机制审计只保留 `speaker_wrong_disjoint` 一个固定策略假设：不重叠时用 speaker，否则回退 global。它尚未在独立数据上确认，agent loop 继续不放行。
 
-明日优先级：登记并执行 `E4-CF-MECH` 零模型探索性审计，解释 false-hint activation 和 speaker/global 净差异；只形成一个下一实验决策，不直接产生新模型调用。
+当前优先级：对未见 ContextASR surface 做零模型 power/roster audit；在数字门槛和预算冻结前不进行新模型调用。
 
-最后同步：2026-08-20（E4-CF 完成后）。
+最后同步：2026-08-21（E4-CF-MECH 完成后）。

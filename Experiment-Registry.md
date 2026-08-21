@@ -14,11 +14,12 @@
 | [E4-CONDITIONING](E4-CONDITIONING) | 合法 speaker state 能否改善固定完整第二遍？ | 已判读 | `CONTEXT-SENSITIVE-NOT-SPEAKER-SPECIFIC`；修复/路由门均以 2 对 3 近失 | 未见数据的 E4-POWER/E4-CF 已完成 |
 | [E4-POWER](E4-POWER) | 独立 confirmatory E4 需要多大样本和预算？ | 已判读 | 5 pp 需要 287 dialogues、6,922 calls、22.01 h | 已授权并完成 E4-CF |
 | [E4-CONFIRMATORY](E4-CONFIRMATORY) | 5 pp speaker-routing 改善能否在未见对话确认？ | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`；+2.16 pp、CI 为正但低于 5 pp 门 | 做冻结结果机制分析；不放行 agent loop |
-| [E4-CF-MECH](E4-CF-MECH) | 小路由收益与 false-hint 的机制是什么？ | 设计中 | 零模型、post-hoc exploratory；正式 E4-CF 判定保持不变 | 先冻结审计 schema，再做三选一决策 |
+| [E4-CF-MECH](E4-CF-MECH) | 小路由收益与 false-hint 的机制是什么？ | 已判读 | `PREREGISTER-ONE-FIXED-POLICY`；唯一入选 `speaker_wrong_disjoint` | 先做未见 surface 的零模型功效/roster 审计 |
+| [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 设计中 | 尚未执行；只允许零模型 roster/carry census | 排除 299 个已见 dialogue 后冻结 MDE、样本和预算 |
 | [Z-SERIES](Z-SERIES) | 说话人标签、归属与切分的多臂效应是什么？ | 已暂缓 | 截图数值尚无仓库内可复核证据；现阶段不重跑 | 等外部证据归档或重新授权 |
 
 ## 当前优先级
 
-1. 按[明日工作计划](Work-Plan-2026-08-21)登记 `E4-CF-MECH`，先冻结探索性审计字段和变化分类。
-2. 离线分析 109 次 false-hint activation、speaker/global 净差异及状态证据数；不得覆盖 E4-CF 正式判读。
-3. 在 `NO-ACTIONABLE-MECHANISM`、`PREREGISTER-ONE-FIXED-POLICY`、`SAFETY-RISK-DOMINATES` 中做三选一决策；默认不进行新模型调用。
+1. 以[今日进展总结](Progress-2026-08-21)作为机制审计汇报入口；不得将其改写为独立确认结果。
+2. 对排除全部 299 个已见 dialogue 后的 surface 做 `E4-DISJOINT-POWER` 零模型 census。
+3. 冻结 MDE、样本量、调用/音频预算和安全门并获得 owner 授权前，不进行新模型调用。
