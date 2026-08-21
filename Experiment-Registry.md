@@ -15,7 +15,7 @@
 | [E4-POWER](E4-POWER) | 独立 confirmatory E4 需要多大样本和预算？ | 已判读 | 5 pp 需要 287 dialogues、6,922 calls、22.01 h | 已授权并完成 E4-CF |
 | [E4-CONFIRMATORY](E4-CONFIRMATORY) | 5 pp speaker-routing 改善能否在未见对话确认？ | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`；+2.16 pp、CI 为正但低于 5 pp 门 | 做冻结结果机制分析；不放行 agent loop |
 | [E4-CF-MECH](E4-CF-MECH) | 小路由收益与 false-hint 的机制是什么？ | 已判读 | `PREREGISTER-ONE-FIXED-POLICY`；唯一入选 `speaker_wrong_disjoint` | 先做未见 surface 的零模型功效/roster 审计 |
-| [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 设计中 | 尚未执行；只允许零模型 roster/carry census | 排除 299 个已见 dialogue 后冻结 MDE、样本和预算 |
+| [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 设计中 | 工具与门槛已冻结，8/8 测试通过；正式 census 因 E: 未挂载未执行 | 恢复同哈希数据盘后执行唯一一次零模型 census |
 | [Z-SERIES](Z-SERIES) | 说话人标签、归属与切分的多臂效应是什么？ | 已暂缓 | 截图数值尚无仓库内可复核证据；现阶段不重跑 | 等外部证据归档或重新授权 |
 
 ## 当前优先级
