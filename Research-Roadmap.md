@@ -11,7 +11,7 @@
 | E4 | 固定第二遍与 speaker/global 消融 | 已判读 | 上下文敏感但 speaker-specific 未达门；需独立确认 |
 | E4-CF | 未见对话独立确认 | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`：+2.16 pp，低于 5 pp 实用效应门 |
 | E4-CF-MECH | 冻结结果机制审计 | 已判读 | 只保留 `speaker_wrong_disjoint` 固定策略假设；下一步先做零模型功效审计 |
-| E4-DISJOINT-POWER | 固定策略功效与 roster 审计 | 设计中 | 设计/工具已冻结；恢复 E: 同哈希数据后执行正式 census，当前无 verdict |
+| E4-DISJOINT-POWER | 固定策略功效与 roster 审计 | 已判读 | `INSUFFICIENT-CARRY-SUPPLY`：eligible carry 4,782，主情景需 5,774；不放行 flight |
 | E5 | Training-free agent loop | 未放行 | E4-CF 未通过强效应门；先做冻结结果机制分析 |
 | E6 | 多会议确认与最差 speaker 检验 | 未放行 | E5 尚未放行；启动前需预注册样本量、MDE、CI 和多重检验 |
 
@@ -21,4 +21,4 @@
 
 ## 2026-08-21 最近检查点
 
-`E4-CF-MECH` 已完成并判为 `PREREGISTER-ONE-FIXED-POLICY`。下一检查点是 `E4-DISJOINT-POWER` 零模型功效/roster 审计；必须排除 299 个已见 dialogue，并在任何模型接触前冻结 MDE、样本量、预算和安全门。详见[今日进展总结](Progress-2026-08-21)。
+`E4-DISJOINT-POWER` 已完成并判为 `INSUFFICIENT-CARRY-SUPPLY`。当前 ContextASR 剩余 eligible carry 不足以支持3 pp / 40% prevalence 的主设计；E5 继续不放行。下一检查点只能是新增独立 carry-dense 数据源，或把 staged Pass-0 另立为新设计重新预注册。详见[今日进展总结](Progress-2026-08-21)。

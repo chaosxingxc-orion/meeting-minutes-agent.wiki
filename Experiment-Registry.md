@@ -15,11 +15,11 @@
 | [E4-POWER](E4-POWER) | 独立 confirmatory E4 需要多大样本和预算？ | 已判读 | 5 pp 需要 287 dialogues、6,922 calls、22.01 h | 已授权并完成 E4-CF |
 | [E4-CONFIRMATORY](E4-CONFIRMATORY) | 5 pp speaker-routing 改善能否在未见对话确认？ | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`；+2.16 pp、CI 为正但低于 5 pp 门 | 做冻结结果机制分析；不放行 agent loop |
 | [E4-CF-MECH](E4-CF-MECH) | 小路由收益与 false-hint 的机制是什么？ | 已判读 | `PREREGISTER-ONE-FIXED-POLICY`；唯一入选 `speaker_wrong_disjoint` | 先做未见 surface 的零模型功效/roster 审计 |
-| [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 设计中 | 工具与门槛已冻结，8/8 测试通过；正式 census 因 E: 未挂载未执行 | 恢复同哈希数据盘后执行唯一一次零模型 census |
+| [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 已判读 | `INSUFFICIENT-CARRY-SUPPLY`；eligible carry 4,782 < 主情景所需 5,774 | 不启动模型 flight；新数据源或新设计需重新注册 |
 | [Z-SERIES](Z-SERIES) | 说话人标签、归属与切分的多臂效应是什么？ | 已暂缓 | 截图数值尚无仓库内可复核证据；现阶段不重跑 | 等外部证据归档或重新授权 |
 
 ## 当前优先级
 
 1. 以[今日进展总结](Progress-2026-08-21)作为机制审计汇报入口；不得将其改写为独立确认结果。
-2. 对排除全部 299 个已见 dialogue 后的 surface 做 `E4-DISJOINT-POWER` 零模型 census。
-3. 冻结 MDE、样本量、调用/音频预算和安全门并获得 owner 授权前，不进行新模型调用。
+2. `E4-DISJOINT-POWER` 已证明主设计供给不足；不得事后提高 prevalence 或放宽 MDE。
+3. 新增独立 carry-dense 数据源或形成新的 staged Pass-0 设计前，不进行模型调用。
