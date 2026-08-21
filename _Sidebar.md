@@ -9,4 +9,5 @@
 - [E4 Confirmatory](E4-CONFIRMATORY)
 - [E4-CF Mechanism Audit](E4-CF-MECH)
 - [E4 Disjoint Power Audit](E4-DISJOINT-POWER)
+- [E4 Disjoint Prevalence Pilot](E4-DISJOINT-PREV)
 - [Experiment Template](Experiment-Template)

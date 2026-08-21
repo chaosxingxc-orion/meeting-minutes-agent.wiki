@@ -22,6 +22,8 @@ E: 恢复后已执行唯一一次正式 census。排除299个已见 dialogue 后
 
 3 pp 在假设 prevalence 50%/54.01% 时数学上可行，但分别需要31,749/29,536次去重调用和101.55/94.51小时重复音频；新数据 prevalence 在 Pass-0 前不可识别。当前不启动模型 flight，不事后放宽 MDE 或 prevalence。
 
+后续 `E4-DISJOINT-PREV` 用60个 dialogue、795次 Pass-0 调用测得52.76% prevalence，说明50%情景可用于规划，但并未降低完整确认的31,749-call成本，也没有测试策略效果。
+
 - [预注册草案](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/readiness/2026-08-21-e4-disjoint-policy-preregistration-draft.md)
 - [冻结功效设计](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/plans/2026-08-21-e4-disjoint-power-audit.md)
 - [实现与阻塞记录](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/readiness/2026-08-21-e4-disjoint-power-preflight.md)
@@ -30,3 +32,4 @@ E: 恢复后已执行唯一一次正式 census。排除299个已见 dialogue 后
 - [机器结果](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/checks/2026-08-21-e4-disjoint-power/verdict.json)
 - [机制审计判读](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/readiness/2026-08-21-e4-cf-mechanism-verdict.md)
 - [机制审计实验页](E4-CF-MECH)
+- [低资源 prevalence 筛查](E4-DISJOINT-PREV)

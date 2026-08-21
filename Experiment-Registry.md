@@ -16,10 +16,11 @@
 | [E4-CONFIRMATORY](E4-CONFIRMATORY) | 5 pp speaker-routing 改善能否在未见对话确认？ | 已判读 | `DIRECTIONAL-NOT-CONFIRMED`；+2.16 pp、CI 为正但低于 5 pp 门 | 做冻结结果机制分析；不放行 agent loop |
 | [E4-CF-MECH](E4-CF-MECH) | 小路由收益与 false-hint 的机制是什么？ | 已判读 | `PREREGISTER-ONE-FIXED-POLICY`；唯一入选 `speaker_wrong_disjoint` | 先做未见 surface 的零模型功效/roster 审计 |
 | [E4-DISJOINT-POWER](E4-DISJOINT-POWER) | 固定 disjoint policy 是否有足够独立样本与可接受预算？ | 已判读 | `INSUFFICIENT-CARRY-SUPPLY`；eligible carry 4,782 < 主情景所需 5,774 | 不启动模型 flight；新数据源或新设计需重新注册 |
+| [E4-DISJOINT-PREV](E4-DISJOINT-PREV) | 小型 Pass-0 能否支持约50%的 disjoint prevalence 假设？ | 已判读 | `PREVALENCE-SCREEN-PASS`；52.76%，80%区间46.71%–59.01%，795 calls | 只支持资源规划；效果 pilot 需另行授权和注册 |
 | [Z-SERIES](Z-SERIES) | 说话人标签、归属与切分的多臂效应是什么？ | 已暂缓 | 截图数值尚无仓库内可复核证据；现阶段不重跑 | 等外部证据归档或重新授权 |
 
 ## 当前优先级
 
 1. 以[今日进展总结](Progress-2026-08-21)作为机制审计汇报入口；不得将其改写为独立确认结果。
-2. `E4-DISJOINT-POWER` 已证明主设计供给不足；不得事后提高 prevalence 或放宽 MDE。
-3. 新增独立 carry-dense 数据源或形成新的 staged Pass-0 设计前，不进行模型调用。
+2. `E4-DISJOINT-PREV` 支持约50%的 prevalence 规划假设，但没有提供转写效果证据。
+3. 如继续，先评审约172 calls 的 D0-global vs D1-speaker 探索性方向 pilot；不得据此直接启动完整31,749-call flight。
