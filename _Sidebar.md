@@ -11,4 +11,5 @@
 - [E4 Disjoint Power Audit](E4-DISJOINT-POWER)
 - [E4 Disjoint Prevalence Pilot](E4-DISJOINT-PREV)
 - [E4 Disjoint Direction Pilot](E4-DISJOINT-DIR)
+- [E4 Safety Gate Audit](E4-SAFETY-GATE-AUDIT)
 - [Experiment Template](Experiment-Template)
