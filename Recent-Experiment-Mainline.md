@@ -1,150 +1,172 @@
-# 近期实验主线：从基础转写到Agent Loop
+# 近期实验主线（通俗版）
 
-最后更新：2026-08-28。本页用通俗语言解释8月20—28日的主要实验。正式数字仍以仓库实验页、预注册和机器结果为准。
+最后更新：2026-08-28。本页先讲为什么这样推进，再在末尾列实验数字。第一次了解项目时，只读“主线故事”和“当前进度”即可。
 
-## 一句话说明我们在做什么
+## 先说现在的结论
 
-我们要让系统处理每个会议语音切片时，同时使用说话人标签、该说话人的历史和会议材料，输出更准确、更一致的转写：
-
-```text
-语音切片 + 说话人标签 + 说话人历史 + 会议材料
-                         ↓
-                       Omni
-                         ↓
-                  更准确、更一致的转写
-```
-
-diarizer、切片器和预处理固定。当前研究真正要优化的是：窗口保留什么历史、给当前切片补充什么知识、Omni是否应该修改第一次转写，以及修改后是否少错而不是多错。
-
-## 先理解三个名词
-
-- **Pass0**：每个切片第一次“裸转写”。不给它reference答案，也不给为该片段挑好的专业词。它是后续实验要改进的原始答案。
-- **模型调用数**：同一个切片如果比较5种提示，就会产生5次调用。因此调用数通常大于切片数。
-- **零模型实验**：只用冻结文件和确定性脚本做统计、抽取或评分，不调用Omni，也不调用embedding模型。
+我们已经完成了会议音频切片和第一次基础转写，也证明会议PDF、slides里确实包含可用于纠错的专业词。现在没有直接让Omni重写，是因为系统还不能稳定地从几十页材料里找出“当前这十几秒音频真正需要的那个词”。
 
 ```text
-切片可靠 → Pass0完整 → 整会错误可观察 → 找到独立知识
-         → 把知识定位到当前切片 → Omni安全纠错 → Agent loop优化
+音频切片 → 第一次基础转写 → 从会议材料找相关专业词 → Omni重新判断 → 更好转写
+              已完成                当前卡点             尚未运行
 ```
 
-## 阶段一：先证明Omni会使用文本知识（8月20日）
+## 为什么实验过程中要更换数据集
 
-数据集是 **ContextASR-Dialogue English**，转写模型统一为`Qwen3-Omni-30B-A3B-Instruct-Q4_K_M`及其冻结mmproj。
+我们不是为了寻找更好看的结果而换数据，而是不同问题需要不同类型的数据。
 
-| 实验 | 数据与数量 | 实际做法 | 结论 |
-| --- | --- | --- | --- |
-| `C-CTX` | 32个音频片段；5臂；160次Omni调用 | 比较无提示、领域提示、正确实体、错配实体和腐败实体 | 正确实体使NE-WER改善4.93点；Omni会读取文本知识，但距5点门差0.07点 |
-| `E3-STATE` | 12个dialogue、151 turns、1,747.963秒；151次Pass0 | 只从历史Pass0构造每个speaker的词表，不用gold | 状态precision 90.04%，speaker路由后off-speaker为0 |
-| `E4-CONDITIONING` | 36个target、40个carry实体；6臂、216次Omni调用 | 比较bare、label-only、global、correct-speaker、wrong-speaker和corrupt | correct-speaker方向较好，但修复数和路由增量未过门 |
-| `E4-CF` | 287个未见dialogue；3,822次Pass0；774个target×4臂=3,096次第二遍 | 在未见对话比较bare、global、correct-speaker、wrong-speaker | speaker相对wrong提高2.16点，低于5点实用门；carry NE-WER改善3.66点 |
+| 当时要回答的问题 | 为什么原数据不够 | 选择的数据 |
+| --- | --- | --- |
+| 给Omni一条正确专业词提示，它会不会听？ | 需要短、干净、容易控制变量的语音片段 | ContextASR |
+| 同一个说话人的历史词表有没有额外帮助？ | 需要大量未见过的对话和重复术语 | ContextASR未见dialogue |
+| 完整会议里，历史摘要会不会越滚越错？ | ContextASR主要是已切好的短片段，不能代表整会时间顺序和真实说话人分段 | Earnings-22完整电话会议 |
+| 官方材料能不能提供独立知识？ | 模型自己的历史输出不能当正确答案 | Earnings-22同期slides、PDF和发布稿 |
+| 上述结果能否在真正未读的新会议上复现？ | Earnings-22的参考文本已经在前序审计中全部使用过 | EarningsCallVoice+FinCall，随后转向LHCP-ASR |
+| 能不能在长会议的每个切片上找到正确术语？ | EarningsCallVoice是短片段，而且确认材料有一场解析失败 | LHCP-ASR长会议、人工转写和CERN官方材料 |
 
-**为什么继续**：文本提示和speaker路由不是无效的，但收益较小。下一步必须检查它是否安全、能否扩展。
+所以“数据改为Earnings-22完整电话会议”的准确含义是：**研究问题从单个切片的提示能力，变成了完整会议中的说话人分段、滑动窗口和错误传播；ContextASR不适合回答后一个问题。**
 
-## 阶段二：speaker提示是否安全、数据是否够（8月21—22日）
+## 阅读实验前只需要知道八个词
 
-转写仍用Qwen3-Omni；标为零模型的项目只运行Python reader。
+- **Pass0**：每个语音切片第一次“裸转写”。不给正确答案，也不给专门挑好的专业词。它是后续想要改进的原始答案。
+- **reference**：人工正确转写。只允许在实验完成后评分，不能拿来给模型提示。
+- **target**：一个准备拿来比较不同方法的语音片段。例如“这个片段里有一个之前出现过的专业词”，它就是一个待测试片段。
+- **冻结**：在看实验结果前，把待测试片段、输入、提示、阈值和评分规则锁定，之后不能挑掉难例或换参数。
+- **WER**：词错误率，即转写中错词、漏词和多词的比例；越低越好。
+- **Sortformer**：只负责判断“谁在什么时候说话”的说话人分段模型，不负责把语音写成文字。
+- **Embedding模型**：把两段文字变成可比较的数字向量，用来判断语义是否相近；它不负责生成转写。
+- **离线统计脚本**：读取已经保存的模型输出，计算WER、命中率或错误类型的普通Python程序。它不调用Omni，也不生成新答案。旧记录里的“零模型reader”就是这个意思。
 
-| 实验 | 数据与数量 | 模型/工具 | 结论 |
-| --- | --- | --- | --- |
-| `E4-CF-MECH` | 冻结的774个E4-CF target状态 | 零模型机制reader | speaker相对global/wrong只有18个额外净命中；109次false hint多数缺少近期证据 |
-| `E4-DISJOINT-PREV` | 60个新dialogue、795个turn、2.564小时 | Qwen3-Omni Pass0，795次调用 | 52.76%的目标满足候选结构；只证明供给存在 |
-| `E4-DISJOINT-DIR` | 52个dialogue中的86个target；两臂172次调用 | Qwen3-Omni | carry hit提高1.08点，但false-hint增加3.49点，越过安全门 |
-| `E4-SAFETY-GATE-AUDIT` | 上述86个target冻结结果 | 零模型 | 没有简单门能同时保留覆盖、收益和安全 |
-| `E4-XDOMAIN-SUPPLY` | QMSum train 102场：61场Product/AMI、41场Academic/ICSI | 零模型文本审计 | Academic技术carry充足；Product/AMI不足 |
-| `Earnings-22 v2/v3` | 80场discovery＋45场未读reserve | 零模型标签审计 | reserve中30/45场eligible，共264个窄类speaker-exclusive carry |
+“冻结的774个E4-CF target状态”可以直接理解为：
 
-**结论**：数据里有专业词重复，但当前speaker inventory会产生过多false hint。存在数据供给不等于已有安全纠错方法。
+> 我们先在287个未见对话中完成3,822个片段的基础转写，再按预先写好的规则选出774个待比较片段。每个片段的音频编号、说话人标签、基础转写和四种待测提示都被锁定。随后每片分别跑四种提示，共3,096次第二遍转写。实验结束后，离线统计脚本只负责比较这四组已保存答案。
 
-## 阶段三：只靠历史转写，Agent loop会不会变好（8月24日）
+## 主线故事
 
-数据改为 **Earnings-22完整电话会议**。前端使用固定4-speaker Q8 Sortformer，转写使用Qwen3-Omni。
+### 第一步：先证明“给专业词提示”确实有作用（8月20日）
 
-| 实验 | 数据与数量 | 实际做法 | 结论 |
-| --- | --- | --- | --- |
-| `EARNINGS22-SORTFORMER` | 125场会议；125次Sortformer调用 | 整会说话人分段后一次性评分 | 主讲占主导的30场Top-1/Top-2错误14.30%/22.59%；长尾错误72.75% |
-| `RUNTIME-DOMINANT-GATE` | 76场可评分，放行57场 | 零模型读取RTTM占比和跨窗稳定性 | 无gold门precision仅38.60%，无法识别安全子群 |
-| `STABLE-ERROR` | 4场完整会议、1,429片；1,429次Pass0 | 查找整会反复出现的完全一致错误 | 有13个稳定错误簇，但9个只是分隔符差异 |
-| `E-LOOP-STABILITY` | 同4场、1,429片；5臂7,145次＋第二轮1,429次，共8,574次 | 比较bare、recent-tail、全局摘要、speaker摘要和错配speaker | 一致性提高11.42点，但WER从22.02%恶化到41.30% |
-| `E-CHUNK-RETRIEVAL` | 同4场、1,429片；两阶段7,145次 | 每片最多4个稀疏候选，含错配对照和第二轮 | 会收敛，但一致性下降6.42点，错误候选激活54.98% |
-| `LEAVE-ONE-CHUNK-OUT` | 候选覆盖980/1,429 turns | 零模型，只用其他chunk的模糊重复 | gold precision仅1.93%，出现`million/billion`危险混淆 |
+我们用ContextASR的32个短音频片段，每片分别测试无提示、普通领域提示、正确专业词、错误专业词和被破坏的专业词，共160次Qwen3-Omni调用。
 
-**通俗结论**：模型可以把自己的错误写进摘要，再在后面反复照抄。“越来越一致”不等于“越来越正确”。
+正确专业词让专业实体错误率改善4.93个百分点，错误词则明显伤害转写。这说明Omni确实会读提示，但也说明错误提示很危险。
 
-## 阶段四：改用会议外部材料（8月24—25日）
+接着，我们从12个对话、151个基础转写中，只利用过去的模型输出，为每个说话人建立最多8个词的历史词表。这个词表的内容正确率为90.04%，说明“不偷看人工答案，也能建立说话人历史”是可行的。
 
-材料来自同期官方slides、PDF、发布稿和SEC Exhibit。排序模型为`Qwen3-Embedding-0.6B-Q8_0`，Pass0仍使用Qwen3-Omni。
+### 第二步：检查说话人历史是否真的带来实用收益（8月20—21日）
 
-| 实验 | 数据与数量 | 模型/工具 | 结论 |
-| --- | --- | --- | --- |
-| `MEETING-MATERIAL-SUPPLY` | 3场、77页材料、49个候选；事后评分979 turns | 零模型字符/词法触发 | 418次触发只有3次正确，precision 0.72% |
-| `MATERIAL-RETRIEVAL-SIGNAL` | 同3场、751个query；每场8个key | 零模型词法排序 | 正确会议归属61.87%，只有1/3场过门 |
-| `MATERIAL-SEMANTIC-SIGNAL` | 同751个query和24个key；393次dispatch | Qwen3-Embedding-0.6B | 正确会议归属306/393，precision 77.86%，3/3场过门 |
-| `MATERIAL-RUNTIME-GATE-CI` | Earnings-22六场：3开发＋3确认；1,639 turns | Omni做1,639次裸Pass0；embedding处理622个开发query和850个确认query | 确认归属precision 76.10%、覆盖74.82%；但不是严格独立证据 |
+我们先在36个待测试片段上比较六种输入，然后扩大到287个从未用于开发的ContextASR对话。大实验包含3,822次基础转写，以及774个待测试片段的四种第二遍转写，共3,096次。
 
-**为什么还不能纠错**：这只说明embedding能判断“材料属于哪场会议”，没有说明材料中的某个术语能纠正当前音频片段。
+正确说话人历史相对错误说话人历史提高2.16个百分点，方向是对的，但没有达到事先要求的5个百分点。随后在更小的86片两组对照中，收益只有1.08个百分点，错误提示率却增加3.49个百分点。
 
-## 阶段五：寻找真正独立的新会议（8月26日）
+因此我们得到的不是“说话人历史无效”，而是：**当前把等量历史词直接塞给模型的方法，收益小且容易误导，不能直接扩展成Agent loop。**
 
-### EarningsCallVoice + FinCall
+### 第三步：为什么转向Earnings-22完整电话会议（8月22—24日）
 
-- 69个候选call，冻结20开发、40确认、9保留；每个call使用两个短WAV。
-- Pass0模型：`Qwen3-Omni-30B-A3B-Instruct-Q4_K_M`；embedding模型：`Qwen3-Embedding-0.6B-Q8_0`。
-- 开发40/40 Pass0成功；40 query＋160 keys=200 embeddings；正确call胜出30/40，即75%。
-- 确认80/80 Pass0成功，但一场PDF为0候选，按预注册在0 confirmation embedding处停止。
+前面的ContextASR适合控制变量，但它不能回答三个整会问题：真实说话人分段是否可用、同一说话人是否会跨窗口反复出现、错误会不会随着摘要和历史在整场会议传播。
 
-### LHCP-ASR
+Earnings-22提供125场完整电话会议，而且电话会通常由1—2位主讲贡献大部分语音，适合检验我们的“主要说话人优先”假设。我们先用固定4-speaker Sortformer处理125场会议。对主讲占主导的30场，主要两位说话人错误为14.30%和22.59%；但其他短暂发言人的错误达到72.75%。这说明前端可用于研究主要发言人，不能宣称完整说话人分离已经解决。
 
-- 72场CERN技术报告会议；72/72音频元数据与官方contribution对齐。
-- 77个PDF/PPTX附件；固定解析器使70/72场通过，冻结25开发＋45确认。
-- 开发音频25场、10.43小时。
-- 前端模型：`nvidia/diar_streaming_sortformer_4spk-v2` Q8_0，25/25成功。
-- 首版397片存在15个重叠边界；零模型修复后得到396片、0重叠、最长120秒，没有重跑Sortformer。
+### 第四步：只靠模型自己的历史，整会loop会不会越来越好（8月24日）
 
-这一阶段只建立独立数据面、固定前端和可重放切片，还没有验证材料纠错。
+我们从Earnings-22选取4场完整会议，得到1,429个按时间排列的语音切片。第一次基础转写后，分别测试：不加历史、最近原文、全局摘要、说话人摘要、错误说话人摘要。
 
-## 阶段六：LHCP-ASR逐切片材料链（8月27—28日）
+五组第一轮加说话人摘要第二轮共8,574次Qwen3-Omni调用。说话人摘要让表面写法更一致，但整体WER从22.02%恶化到41.30%。随后把整段摘要改成“每片最多4个相关词”的稀疏方案，又运行7,145次；输出会逐轮收敛，但错误候选被采用的比例达到54.98%。
 
-| 实验 | 数据与数量 | 模型/工具 | 结果 |
-| --- | --- | --- | --- |
-| `LHCP-DEVELOPMENT-PASS0` | 25场、396片、约10.43小时 | Qwen3-Omni；396次调用 | 396/396输出、0空、0重试 |
-| `QUERY-SUPPLY` | 4,886个材料候选；200 keys、396 queries | 零模型确定性构造 | query可重建、错配0固定点 |
-| `DEVELOPMENT-SEMANTIC-GATE` | 200 keys＋396 queries=596 embeddings；38个batch call | Qwen3-Embedding-0.6B | 正确会议胜出359/396，90.66% |
-| `OPPORTUNITY-POWER` | 授权读取25场开发reference，评分396片 | 零模型reader | 原top-1只有12个可纠错机会 |
-| `LOCAL-CANDIDATE-CEILING` | 396片×8候选=3,168对 | 零模型oracle | 8-key池最多覆盖39/396个机会片 |
-| `FULL-POOL-CEILING` | 396片与4,886候选形成81,634对 | 零模型oracle | 完整材料池覆盖206/396个机会片、25/25场 |
-| `BM25-LOCAL-EXTRACTOR` | 396 queries检索同会材料 | 零模型BM25 | top-8命中47/206 |
-| `FULL-POOL-SEMANTIC` | 4,886 keys＋396 queries=5,282 embeddings；331个batch call | Qwen3-Embedding-0.6B | top-8命中53/206，低于157主门 |
+最后我们排除当前片段，只从会议其他片段寻找相似词。虽然980/1,429个片段都能找到候选，真正正确的比例只有1.93%，还出现把`million`和`billion`混为一谈的危险情况。
+
+结论很直接：**模型可以稳定地重复自己的错误。自身历史可以帮助组织状态，但不能提供正确性保证。**
+
+### 第五步：改用会议同期官方材料（8月24—25日）
+
+既然模型自己的输出不可靠，我们改用会议当天或更早发布的slides、PDF、发布稿和SEC文件。这些材料独立于模型转写，里面可能包含公司名、产品名、缩写和技术术语。
+
+最初3场会议得到77页材料和49个带页码、原文位置的候选词。简单字符匹配触发418次，却只有3次正确。之后改用Qwen3-Embedding比较“当前转写”和“不同会议的材料”：在751个片段中，有393个差异足够明确；其中306个选对会议，正确率77.86%。
+
+这证明系统能够判断“应该看哪场会议的材料”，但仍没有回答“材料里的哪个词属于当前十几秒音频”。
+
+### 第六步：为什么又从Earnings-22转向新数据（8月25—26日）
+
+Earnings-22的125场人工参考文本已经在前面的数据审计中全部使用过。继续在同一批会议上调整方法，会产生“看过答案后再设计”的风险，因此必须找真正未读的新会议。
+
+我们先连接EarningsCallVoice和FinCall，冻结20场开发会议、40场确认会议和9场保留会议。开发集的会议材料归属达到30/40；但确认集有一场PDF无法抽出任何候选，按照事先规则停止，没有运行确认阶段的Embedding模型。
+
+随后选择LHCP-ASR：72场CERN技术报告会议，带人工转写和官方PDF/PPTX。72场元数据全部对齐，70场材料可由固定解析器读取，因此在看模型结果前冻结25场开发和45场确认。25场开发音频约10.43小时，Sortformer全部成功；修复切片重叠后得到396个合法语音片段。
+
+### 第七步：在LHCP-ASR上定位当前片段需要的专业词（8月27—28日）
+
+我们先用Qwen3-Omni对396片各做一次基础转写，396/396成功。随后从25场官方材料中得到4,886个候选片段。
+
+第一项测试只问“能否选对会议”：用Qwen3-Embedding比较396条转写查询和材料，359/396次正确会议胜过固定错配会议，达到90.66%。
+
+然后经授权读取25场开发集的人工转写，只用于事后统计“材料中是否真的存在能纠错的词”。结果如下：
+
+- 原来每片只给1个候选时，只有12片存在纠错机会；
+- 每片给固定8个候选时，理论上最多覆盖39片；
+- 搜索完整4,886个候选后，理论上有206/396片可以从材料中获得帮助。
+
+因此材料不是不够，而是“候选挑选方法”丢掉了大部分有用信息。我们又比较两种自动挑选方法：BM25关键词检索在206个机会中找到47个；全池Qwen3语义检索找到53个，仍远低于预先要求的157个。
+
+举例：
 
 ```text
 真实语音：We introduced Qwen3-VL.
-Pass0：   We introduced Queen three VL.
-PDF：     某一页确实写着 Qwen3-VL
+基础转写：We introduced Queen three VL.
+会议PDF：某一页确实写着 Qwen3-VL
 ```
 
-现在系统能以90.66%的水平判断“应该看正确会议的PDF”，但还不能稳定地从几十页PDF里把`Qwen3-VL`排进当前片段的top-8。这就是会议级归属与局部术语定位的区别。
+系统现在很可能知道“应该看这场会议的PDF”，但还不能稳定地从几十页内容里把`Qwen3-VL`找出来并送给当前音频片段。
 
-## 当前到底走到哪里
+## 当前进度
 
-| 环节 | 状态 |
-| --- | --- |
-| 固定diarizer和切片器 | 已完成 |
-| 396片Pass0基础转写 | 已完成 |
-| 整会稳定错误可观察 | 已证明 |
-| 只靠历史输出形成正确loop | 当前方案已失败 |
-| 官方材料包含潜在纠错知识 | 已证明，206个机会片 |
-| 判断材料属于哪场会议 | 已证明，359/396 |
-| 找到当前chunk需要的局部术语 | 未通过，当前最好53/206 |
-| Omni纠错 | 尚未运行 |
-| 45场独立确认 | 继续sealed |
-| training-free GRPO、GEPA、EM | 尚未放行 |
+```text
+固定说话人分段和切片                 已完成
+396片第一次基础转写                  已完成
+证明会议材料中存在可纠错信息          已完成
+判断应该看哪场会议的材料              已完成：359/396
+找出当前片段真正需要的局部术语         未完成：最好53/206
+让Omni带材料进行第二遍纠错             尚未运行
+在45场新会议上做独立确认               继续封存
+使用GRPO、GEPA、EM优化整个loop         尚未开始
+```
 
-> 我们已经证明会议材料包含足量潜在纠错知识，也证明embedding能识别正确会议；但尚未解决从整份材料到单个语音切片的知识定位。下一步先做好局部证据通道，再验证针对说话人的安全纠错。
+所以当前最准确的研究结论是：
+
+> 我们已经证明外部会议材料有用，也证明模型能找到正确会议；但还没有解决从整份材料到单个语音片段的精确知识定位。下一步先解决“找对词”，再测试Omni能不能安全地“改对字”。
 
 ## 下一步
 
-1. `phonetic/alias normalization`：处理缩写、别名、字母数字词和同音误写，例如`Qwen/Queen`。
-2. `page/span-level localization`：把整份PDF拆成更小的页级、句级或术语跨度。
-3. 使用当前Pass0、前一片关键词和speaker历史共同生成query，但保留错配会议安全对照。
-4. 先验证top-8能否从53/206达到预注册门；通过后才申请Omni纠错。
+1. 把整份PDF拆成页、句子和短术语片段，不再用整段材料做匹配。
+2. 加入缩写、别名、字母数字词和发音相似匹配，例如`Qwen/Queen`。
+3. 用当前基础转写、前一片关键词和同一说话人的历史共同形成检索问题。
+4. 先检查前8个候选能否从53/206提升到预注册门；达到后才申请Omni第二遍纠错。
 
-底层证据见仓库中的[8月28日总结](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-28-work-plan.md)、[阶段性结论](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/stage-conclusions.md)和[实验总表](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/experiments/README.md)。
+## 实验数字备查
+
+| 日期 | 数据 | 模型或工具 | 规模 | 最重要结果 |
+| --- | --- | --- | --- | --- |
+| 8月20日 | ContextASR 32片 | Qwen3-Omni | 5组、160次 | 正确实体提示改善4.93点 |
+| 8月20日 | ContextASR 12对话 | Qwen3-Omni＋历史词表脚本 | 151次基础转写 | 历史词表正确率90.04% |
+| 8月20日 | ContextASR 287未见对话 | Qwen3-Omni | 3,822次基础＋3,096次第二遍 | speaker额外收益2.16点 |
+| 8月21日 | ContextASR 60对话 | Qwen3-Omni | 795次基础转写 | 52.76%目标具备测试结构 |
+| 8月21日 | 其中52对话、86片 | Qwen3-Omni | 两组、172次 | 错误提示增加3.49点 |
+| 8月24日 | Earnings-22 125场 | Q8 Sortformer | 125次整会处理 | 主讲可研究，长尾不可用 |
+| 8月24日 | Earnings-22 4场、1,429片 | Qwen3-Omni | 8,574次 | 一致性提高但WER严重恶化 |
+| 8月24日 | 同4场、1,429片 | Qwen3-Omni | 7,145次 | 稀疏检索收敛但错误激活54.98% |
+| 8月25日 | Earnings-22 3场、751片 | Qwen3-Embedding-0.6B | 751条查询、24份材料摘要 | 正确会议归属77.86% |
+| 8月25日 | Earnings-22 6场、1,639片 | Omni＋Embedding | 1,639次基础转写 | 构造隔离确认归属76.10% |
+| 8月26日 | EarningsCallVoice+FinCall | Omni＋Embedding | 20开发、40确认、9保留 | 开发30/40；确认因材料失败停止 |
+| 8月26日 | LHCP-ASR 72场 | 元数据与材料解析脚本 | 72场、77份材料 | 冻结25开发＋45确认 |
+| 8月26日 | LHCP-ASR开发25场 | Sortformer＋切片器 | 25次前端、396片 | 得到0重叠切片 |
+| 8月28日 | LHCP-ASR开发25场 | Qwen3-Omni | 396次基础转写 | 396/396成功 |
+| 8月28日 | 同25场 | Qwen3-Embedding-0.6B | 596次embedding | 正确会议359/396 |
+| 8月28日 | 同25场、4,886候选 | 离线统计、BM25、Qwen3 Embedding | 81,634个机会对；5,282次embedding | 材料上限206片，自动检索最好53片 |
+
+## 证据入口
+
+- [8月20日进展](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-20-progress-summary.md)
+- [8月21日进展](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-21-progress-summary.md)
+- [8月24日总结](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-24-work-plan.md)
+- [8月25日总结](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-25-work-plan.md)
+- [8月26日总结](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-26-work-plan.md)
+- [8月28日总结](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/2026-08-28-work-plan.md)
+- [阶段性结论](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/stage-conclusions.md)
+- [实验总表](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/wiki/experiments/README.md)
