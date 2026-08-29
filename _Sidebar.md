@@ -5,7 +5,7 @@
 - [2026-08-20 Progress](Progress-2026-08-20)
 - [2026-08-21 Work Plan](Work-Plan-2026-08-21)
 - [2026-08-21 Progress](Progress-2026-08-21)
-- [2026-08-28 Work Summary](Work-Summary-2026-08-28)
+- [2026-08-29 Review Plan](Work-Plan-2026-08-29)
 - [Experiment Registry](Experiment-Registry)
 - [Research Roadmap](Research-Roadmap)
 - [E4 Confirmatory](E4-CONFIRMATORY)
