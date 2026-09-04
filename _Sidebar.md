@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Recent Experiment Mainline](Recent-Experiment-Mainline)
+- [Stage Conclusions](Stage-Conclusions)
 - [2026-08-20 Progress](Progress-2026-08-20)
 - [2026-08-21 Work Plan](Work-Plan-2026-08-21)
 - [2026-08-21 Progress](Progress-2026-08-21)
