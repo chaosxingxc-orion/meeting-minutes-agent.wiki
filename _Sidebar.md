@@ -1,6 +1,7 @@
 # Navigation
 
 - [Home](Home)
+- [近八天实验总结](Research-Summary-2026-09-26-to-2026-10-03)
 - [Recent Experiment Mainline](Recent-Experiment-Mainline)
 - [Stage Conclusions](Stage-Conclusions)
 - [2026-08-20 Progress](Progress-2026-08-20)
