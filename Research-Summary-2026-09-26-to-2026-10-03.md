@@ -168,5 +168,3 @@ Lean能证明例如“只改标签不会改变普通词串”，或“减少的�
 截至本次记录，Bmr008的MOSS联合身份对照（本地来源：`docs/wiki/experiments/MOSS-BMR008-RUN-ANCHOR-SYSTEM.md`）已准备7个共享窗口，但尚未开始真实转写、输出封存或评分。最新运行检查记录GPU约7.8GB空闲，未满足沿用的20GB启动条件；没有停止其他常驻服务。这是等待资源，不是实验成功，也不是模型运行失败。资源条件解决后，先完成这项已登记的完整对照，再按实际结果决定后续扩量，不用更多准备替代效果验证。
 
 返回：[研究Wiki首页](Home) · [近期实验主线](Recent-Experiment-Mainline) · [阶段性结论](Stage-Conclusions) · [实验总表](Experiment-Registry)。
-
-
