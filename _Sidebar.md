@@ -1,6 +1,8 @@
 # Navigation
 
 - [Home](Home)
+- [补录时间审计：大量内容落在已有文字处](MOSS-DICOW-ADOPTION-CACHE100-AUDIT)
+- [只补全局空档：新完整系统对照待运行](MOSS-DICOW-GLOBAL-GAP-CONSTRUCTION100)
 - [100条词边界审计：核心无供给，停止空格修复](MOSS-DICOW-WORD-BOUNDARY-CACHE100-AUDIT)
 - [同一声音换人：20对全部改变文字](MOSS-DICOW-TARGET-SWAP-DEV20-V2)
 - [服务检查误识别：0调用失败记录](MOSS-DICOW-TARGET-SWAP-DEV20)
