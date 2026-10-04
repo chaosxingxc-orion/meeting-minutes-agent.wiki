@@ -49,6 +49,4 @@ Lean只证明时间覆盖不能推出词正确，以及采用确实不劣、拒�
 
 本地计划：`docs/plans/2026-10-04-moss-dicow-residual-dev97.md` · [前置供给](MOSS-SPEAKER-RESIDUAL-SUPPLY) · [前置错误定位](MOSS-BMR008-ERROR-AUDIT)
 
-
 配置、实现与完整校验记录目前保存在本地主仓库；本页发布实验结论，不表示主仓库代码已提交或合入。
-
