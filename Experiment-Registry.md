@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100) | 在新结果评分前，如何自动固定三场100条补录目标？ | 已登记；34离线测试／Lean通过，等待默认基线完成 | 原说话人＋时间顺序、跨三场轮转34／33／33；合成测试证实词面变化不影响选择 | 本项0模型／声音／参考／评分；供给失败停止，不补齐或调门，再另登记实际工具调用 |
 | [MOSS-GLOBAL-GAP-REPLICATION-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3) | 其他三场完整默认工程基线能否复现？ | 已登记；62测试通过，等待三场Diarizen完成才能冻结 | MOSS 0.9B默认提示，23窗，不重新提取特征；原声学身份及边界组装 | 23新生成、6零模型SDK回放；0参考／评分，完成后另登记约100目标完整系统复验 |
 | [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2) | 前置检查加载修复后能否补齐三场同契约预测？ | 54测试／2,233来源；已冻结，第一场实际运行中 | 唯一变更为加载原检查文件，模型／参数／环境不变，不安装依赖 | 0ASR／参考／评分；保存原始RTTM和成本，不是准确率结果 |
 | [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3) | 三场能否准备同契约说话人预测？ | 52测试／2,230来源；前置导入失败，0模型调用 | 无关工具包导入缺少editdistance；未加载Diarizen | 保留失败，不重跑，另登记仅修复加载方式的V2 |
