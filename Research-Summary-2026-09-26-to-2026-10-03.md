@@ -1,5 +1,7 @@
 # 工作总结
 
+10月4日输入准备更新：[三场MOSS CPU预计算](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3)已全部完成，50测试／Lean通过，23窗独立复核退出0，实际3次解码和3次特征提取，CUDA未初始化。[Diarizen V1](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3)因无关文本依赖导入失败，0模型；[只修复加载方式的V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2)54测试通过，原模型／参数／环境不变，第一场实际运行中。[23窗完整默认基线](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3)已登记且62测试通过，等待三场预测齐备才能冻结启动。**当前没有新WER结果，不宣称复验通过或独立确认；下一步仍是先同契约基线，再约100条完整系统补录对照。**
+
 后续[另外三场的供给检查](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3)也已完成：Bmr022／Bns002／Btr001合计218.567分钟，原音频全部核对通过；建立完整MOSS基线需5／11／7次生成。现有Sortformer预测不能替代当前DiCoW的Diarizen输入，已绑定清单尚未供三场兼容MOSS基线。下一步先特征预计算和同契约基线准备，再约100条补录复验。34测试／342来源通过；本轮0新模型、特征、声音解码、参考或评分，不是新增准确率结果或独立确认。
 
 10月4日[只补全局空档的整会实验](MOSS-DICOW-GLOBAL-GAP-CONSTRUCTION100)完成：ICSI Bmr002／Bmr031两场完整会议，保留MOSS 0.9B全部原文，复用100条DiCoW v3.3输出，只补原转写没有覆盖时间中的词。**相对原MOSS，普通WER29.5913%→29.3247%，净少58错，两场分别少48／10错；cpWER和近似ORC各少68错。**但相对上一版补录，普通少98错，cp多103／近似ORC多115，不是所有指标都更好。仍有残词和句子碎片。六包18指标完成、四项预登记条件通过，冻结为这两场已消费开发数据上的候选，未晋级基线。下一步在其他开发会议原样复验，不回调这两场；本轮0新模型／特征／裁片。
