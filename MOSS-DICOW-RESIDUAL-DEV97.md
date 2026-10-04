@@ -19,7 +19,7 @@
 
 346.152–348.152秒补出`but it is going to depend on whose`。前置错误分析中的遗漏插话包含`but but but`，说明工具能补出部分内容，但仍不完全逐字，不能称为整句修好。
 
-1294.433–1297.433秒补出`that without making it it is ok but it is`，前置分析中的目标插话是`we need to remember that we have`。MOSS原本已在另一预测身份下输出`use that without making it`和`It's okay, but it's`。新结果更接近旁边已有话流，不是目标短插话。预测身份掩码和合法时间不能保证模型听对目标人；极短裁片是否丢失必要语境仍是待测假设。
+1294.433–1297.440秒补出`that without making it it is ok but it is`，前置分析中的目标插话是`we need to remember that we have`。MOSS原本已在另一预测身份下输出`use that without making it`和`It's okay, but it's`。新结果更接近旁边已有话流，不是目标短插话。预测身份掩码和合法时间不能保证模型听对目标人；极短裁片是否丢失必要语境仍是待测假设。
 
 一次事后运行时文本检查还找到4组新增短语被同时间另一身份的原文完整包含。例如1.45–3.05秒补出的`i like it also like this`已在另一组原句中存在。这是重复或身份冲突线索，不是4个经声学确认的错误，不能据此直接加入文本去重规则。
 
