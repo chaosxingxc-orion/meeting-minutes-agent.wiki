@@ -4,6 +4,7 @@
 
 ## 快速入口
 
+- [10月4日完整会议对照](MOSS-BMR008-RUN-ANCHOR-SYSTEM)：ICSI Bmr008一场68.254分钟；MOSS联合身份有cp收益，但近似ORC比默认多8错，未通过全部条件，不扩量或晋级。
 - [工作总结](Research-Summary-2026-09-26-to-2026-10-03)：9月26日至10月3日实际实验的数据、模型输入、收益、失败与证据边界；建议先读。
 - [近期实验主线](Recent-Experiment-Mainline)：说明8月24日前各实验使用的数据、模型、规模和当前解释边界。
 - [阶段性结论](Stage-Conclusions)：正确上下文的利用能力、适用前提，以及下一阶段知识供给问题。
@@ -14,6 +15,10 @@
 - [研究路线图](Research-Roadmap)
 - [实验登记模板](Experiment-Template)
 - [完整研究计划](https://github.com/chaosxingxc-orion/meeting-minutes-agent/blob/master/docs/plans/2026-08-20-speaker-conditioned-transcription-optimization.md)
+
+## 10月4日续报
+
+用户释放显存后，原Bmr008实验正常完成7次共享MOSS 0.9B生成、两次完整配对回放、封存和一次性评分。基线／默认／联合身份的普通WER为25.2308%／20.9688%／20.9688%，cpWER为22.5813%／22.4274%／20.5874%。联合对默认cp少275错，却多8个近似ORC错误，六条件只过五个。评分漏词比原基线多1,080；具体原因未定位。保留单场开发候选，先分析坏例，不直接扩量。详见[实验记录](MOSS-BMR008-RUN-ANCHOR-SYSTEM)和[工作总结续报](Research-Summary-2026-09-26-to-2026-10-03)。
 
 ## 10月3日阶段总判断
 
