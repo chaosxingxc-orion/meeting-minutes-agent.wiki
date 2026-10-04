@@ -1,6 +1,8 @@
 # Navigation
 
 - [Home](Home)
+- [100条补录复验：文字错误增加，停止扩量](MOSS-DICOW-CONTEXT-DEV100)
+- [两场100条补录：输入供给审计](MOSS-DICOW-CONTEXT-DEV100-SUPPLY)
 - [20条带上下文补录：小幅净收益](MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V3)
 - [词时间接口修复：两次失败记录](MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V2)
 - [短裁片能否区分目标人](MOSS-DICOW-TARGET-IDENTIFIABILITY-AUDIT)
