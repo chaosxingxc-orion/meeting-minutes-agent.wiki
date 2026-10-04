@@ -6,6 +6,9 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V3](MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V3) | 带上下文、词中点补录能否改善完整会议？ | 38测试／Lean／1,987来源、20接口、真实SDK与双回放、唯一六指标退出0；方向通过 | ICSI Bmr008单场68.254分钟；987片＋18；普通WER20.9688→20.8551%（少17错），cp少40／近似ORC少46；删除少72但插入替换多55 | 固定本包后另会约100开发；不晋级或称独立确认；18新调用＋2响应缓存，0新特征/裁片；前两版失败保留 |
+| [MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V2](MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V2) | 仅修复attention导出后能否安全补原缺口？ | 第3条缺idxs异常；2完整响应通过词时间合同，0评分；原失败保留 | attention修复实际有效，但完整词时间接口仍未打通 | 不重跑V2；V3只补精确词索引元数据 |
+| [MOSS-DICOW-CONTEXT-WORDTIME-DEV20](MOSS-DICOW-CONTEXT-WORDTIME-DEV20) | 声音上下文＋词时间选择能否安全补原缺口？ | 接口失败；20份特征完成，第一条调用异常，0完整响应、0评分；原失败保留 | 固定ICSI Bmr008与MOSS默认987片；DiCoW v3.3左右2秒，不输入MOSS文字或答案，只按词中点补原缺口 | 不重跑V1；另登记仅修复attention导出的V2 |
 | [MOSS-DICOW-TARGET-IDENTIFIABILITY-AUDIT](MOSS-DICOW-TARGET-IDENTIFIABILITY-AUDIT) | 极短补录输入是否真能区分目标说话人？ | 13合成测试／Lean／309来源通过，唯一97缓存检查退出0；0新增模型/音频/参考/评分 | 55/97换目标后条件完全相同，其中42已采用；仅时间表模拟左右2秒后0碰撞，尚无新WER；25拒绝均为最近栅格越界2–10ms | 先验证带声音上下文的原缺口输出定位，再另冻小批完整系统delta；原失败不改写、不扩1000 |
 | [MOSS-DICOW-RESIDUAL-DEV97](MOSS-DICOW-RESIDUAL-DEV97) | 保留MOSS正文、按身份补录能否改善完整系统？ | 35回归／Lean／1,954来源通过；97真实SDK调用、双缓存回放封存和唯一六指标退出0，门过二失败一 | 同场ICSI Bmr008 68.254分钟；987原片＋72补录；WER20.9688→21.2565%（+43错）、cp少47／近似ORC少101；25时间拒绝仅超2–10ms | 不扩量或晋级；分别分析重复/身份冲突与时间栅格合同，不以合法时间当声学正确；单场已消费构造 |
 | [MOSS-BMR008-ERROR-AUDIT](MOSS-BMR008-ERROR-AUDIT) | 漏词与联合身份新增8错来自哪里？ | 10月4日只读分析完成，0模型 | 同一ICSI Bmr008；新增删除915在内部，部分是排列影响，另有真实短插话未输出；ORC差值闭合 | 保留原失败；按运行时线索设计补录，不按答案改规则 |
