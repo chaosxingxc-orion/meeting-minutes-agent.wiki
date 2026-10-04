@@ -38,6 +38,8 @@ Bmr002仍补入“sistently not equal to the numbers numbers on the”，含残�
 
 ## 下一步
 
+后续[另外三场供给检查](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3)已完成：Bmr022／Bns002／Btr001音频全部通过，但完整MOSS基线及同契约Diarizen预测仍需登记准备；潜在MOSS 5／11／7次，尚非实际调用。先特征后模型，再约100条原样复验，不用已有Sortformer替换上游。
+
 方法包已冻结，下一步只先审计其他开发会议能否提供同契约输入，再原样做小规模整会复验。不在这两场调选择、时间、去重或门；未复验前不直接扩1,000或升级工程基线。没有实体标签、显著性或逐动作安全证据；其他数据集分支未改变。
 
 本地证据：`docs/checks/2026-10-04-moss-dicow-global-gap-construction100/report.json`及同目录封存／方法包／说明。报告SHA256：1f742aaadbe841aa5535a16597f03db3cfa6d1a690f00e8b46753061af68f68d；封存SHA256：09cb575b9d0687d0000e63ebf8ae5f45f2cdb7dee59311459f5c50feb4867f62；来源锁SHA256：87d12cb60b6d4a190a2a6b42d791b61a25f214bb50bb77dbd4f12a4ad5c9f0f2。代码与证据未提交主仓。
