@@ -1,6 +1,8 @@
 # Navigation
 
 - [Home](Home)
+- [同一声音换人：20对全部改变文字](MOSS-DICOW-TARGET-SWAP-DEV20-V2)
+- [服务检查误识别：0调用失败记录](MOSS-DICOW-TARGET-SWAP-DEV20)
 - [100条补录复验：文字错误增加，停止扩量](MOSS-DICOW-CONTEXT-DEV100)
 - [两场100条补录：输入供给审计](MOSS-DICOW-CONTEXT-DEV100-SUPPLY)
 - [20条带上下文补录：小幅净收益](MOSS-DICOW-CONTEXT-WORDTIME-DEV20-V3)
