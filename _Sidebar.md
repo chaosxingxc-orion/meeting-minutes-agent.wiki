@@ -3,6 +3,8 @@
 - [Home](Home)
 - [工作总结](Research-Summary-2026-09-26-to-2026-10-03)
 - [10月4日完整会议对照](MOSS-BMR008-RUN-ANCHOR-SYSTEM)
+- [完整会议错误定位](MOSS-BMR008-ERROR-AUDIT)
+- [按说话人发现缺口](MOSS-SPEAKER-RESIDUAL-SUPPLY)
 - [Recent Experiment Mainline](Recent-Experiment-Mainline)
 - [Stage Conclusions](Stage-Conclusions)
 - [2026-08-20 Progress](Progress-2026-08-20)
