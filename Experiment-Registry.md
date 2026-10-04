@@ -6,6 +6,8 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3) | 三场能否准备与当前方法相同的说话人预测？ | 已登记，待3次GPU前端 | 原Diarizen源码、权重、环境；每场重新初始化，不用Sortformer替换 | 3调用／3初始化，0ASR／参考／评分；原始RTTM与成本保留，后续另登记MOSS基线 |
+| [MOSS-GLOBAL-GAP-REPLICATION-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3) | 其他三场能否先在CPU准备完整MOSS输入？ | 已登记，待冻结准备及独立复核 | Bmr022／Bns002／Btr001完整5／11／7窗，缓存非单次生成输入；默认提示不变 | 3特征／3解码，0生成／参考／评分；完成后另登记同契约预测和模型基线 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3) | 其他三场是否具备同契约复验输入？ | 34测试／342来源；唯一供给检查退出0，音频合同全部通过 | Bmr022／Bns002／Btr001合计218.567分钟，潜在MOSS 5／11／7调用；已绑定清单未供同契约基线，现有Sortformer不是Diarizen | 另登记CPU准备、完整MOSS默认基线及同契约Diarizen，再选约100目标；0新模型／特征／解码／参考／评分，非确认 |
 | [MOSS-DICOW-GLOBAL-GAP-CONSTRUCTION100](MOSS-DICOW-GLOBAL-GAP-CONSTRUCTION100) | 保持原文，只补全局无文字处的词，完整系统能否有净收益？ | 49测试／两Lean／2,147来源；真实SDK及两次回放封存、唯一六包18指标退出0，构造方向通过 | 同两场全部100缓存，24新增片／122词；对MOSS普通少58、cp／近似ORC各少68；对旧补录普通少98但cp多103／ORC多115 | 冻结构造候选；先其他开发会议供给审计及原样小批复验，不扩1000或晋级；0新模型/音频/特征 |
 | [MOSS-DICOW-ADOPTION-CACHE100-AUDIT](MOSS-DICOW-ADOPTION-CACHE100-AUDIT) | 某人缺文字是否被混同于整段缺文字，实际补录是否重合？ | 37测试／Lean／2,143来源；全部100缓存唯一审计退出0；0模型/音频/特征/参考/评分/导出 | 98采用中59段完全已覆盖，595词中473中点已覆盖；9完整词序列已出现在其他组，其中8条3–8词；不是确定错误 | 另登记只补全局无文字处的词，回到完整系统三指标；不直接文字去重、原+40错保持 |
