@@ -2,7 +2,7 @@
 
 10月4日后续流程已准备：[三场100条完整系统补漏复验](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100)111项离线测试／三Lean通过。等待三场Diarizen、23窗默认MOSS基线和自动选样完成；之后先100份CPU特征，再最多100次DiCoW v3.3调用，原转写全文不变，只补全局文字空档。整会回放封存后一次性比较完整WER与归属相关指标。尚未冻结或调用本项模型，没有新增精度结果。
 
-10月4日输入准备更新：[三场MOSS CPU预计算](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3)已全部完成，50测试／Lean通过，23窗独立复核退出0，实际3次解码和3次特征提取，CUDA未初始化。[Diarizen V1](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3)因无关文本依赖导入失败，0模型；[只修复加载方式的V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2)54测试通过，原模型／参数／环境不变，Bmr022已完成并通过输入检查（预测7组／1,302区间，耗时31.30分钟），Bns002运行中，第三场未开始；组数不是准确率。[23窗完整默认基线](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3)已登记且62测试通过，等待三场预测齐备才能冻结启动。**当前没有新WER结果，不宣称复验通过或独立确认；下一步仍是先同契约基线，再约100条完整系统补录对照。**
+10月4日输入准备更新：[三场MOSS CPU预计算](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3)已全部完成，50测试／Lean通过，23窗独立复核退出0，实际3次解码和3次特征提取，CUDA未初始化。[Diarizen V1](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3)因无关文本依赖导入失败，0模型；[只修复加载方式的V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2)54测试通过，原模型／参数／环境不变，Bmr022与Bns002均完成并通过输入检查：分别预测7／6组、1,302／1,492区间，耗时31.30／43.49分钟；Btr001运行中；组数不是准确率。[23窗完整默认基线](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3)已登记且62测试通过，等待三场预测齐备才能冻结启动。**当前没有新WER结果，不宣称复验通过或独立确认；下一步仍是先同契约基线，再约100条完整系统补录对照。**
 
 后续[另外三场的供给检查](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3)也已完成：Bmr022／Bns002／Btr001合计218.567分钟，原音频全部核对通过；建立完整MOSS基线需5／11／7次生成。现有Sortformer预测不能替代当前DiCoW的Diarizen输入，已绑定清单尚未供三场兼容MOSS基线。下一步先特征预计算和同契约基线准备，再约100条补录复验。34测试／342来源通过；本轮0新模型、特征、声音解码、参考或评分，不是新增准确率结果或独立确认。
 
