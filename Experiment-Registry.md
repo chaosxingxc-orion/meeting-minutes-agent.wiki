@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100) | 冻结补漏方法在另外三场完整会议是否有净收益？ | 已登记和实现；111离线测试／三Lean通过，未冻结或调用模型 | 同ICSI三场218.567分钟，自动34／33／33目标；原MOSS全文不变，DiCoW v3.3只补全局无文字时间 | 父基线与选样齐备后先100份CPU特征再100调用；六次完整回放后唯一6包18指标评分，不晋级基线 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100) | 在新结果评分前，如何自动固定三场100条补录目标？ | 已登记；34离线测试／Lean通过，等待默认基线完成 | 原说话人＋时间顺序、跨三场轮转34／33／33；合成测试证实词面变化不影响选择 | 本项0模型／声音／参考／评分；供给失败停止，不补齐或调门，再另登记实际工具调用 |
-| [MOSS-GLOBAL-GAP-REPLICATION-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3) | 其他三场完整默认工程基线能否复现？ | 已登记；62测试通过，等待三场Diarizen完成才能冻结 | MOSS 0.9B默认提示，23窗，不重新提取特征；原声学身份及边界组装 | 23新生成、6零模型SDK回放；0参考／评分，完成后另登记约100目标完整系统复验 |
-| [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2) | 前置检查加载修复后能否补齐三场同契约预测？ | 54测试／2,233来源；已冻结，Bmr022／Bns002完成，Btr001运行中 | 唯一变更为加载原检查文件，模型／参数／环境不变，不安装依赖 | 0ASR／参考／评分；保存原始RTTM和成本，不是准确率结果 |
+| [MOSS-GLOBAL-GAP-REPLICATION-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3) | 其他三场完整默认工程基线能否复现？ | 62测试／2,302来源已冻结；10月10日重新核验一致，23窗生成已启动，尚未封存 | MOSS 0.9B默认提示，23窗，不重新提取特征；原声学身份及边界组装 | 23新生成、6零模型SDK回放；0参考／评分，完成后另登记约100目标完整系统复验 |
+| [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2) | 前置检查加载修复后能否补齐三场同契约预测？ | 54测试／2,233来源；三场已于10月4日完成，退出0，10月10日完成回执重新核验一致 | 唯一变更为加载原检查文件，模型／参数／环境不变，不安装依赖 | 0ASR／参考／评分；保存原始RTTM和成本，不是准确率结果 |
 | [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3) | 三场能否准备同契约说话人预测？ | 52测试／2,230来源；前置导入失败，0模型调用 | 无关工具包导入缺少editdistance；未加载Diarizen | 保留失败，不重跑，另登记仅修复加载方式的V2 |
 | [MOSS-GLOBAL-GAP-REPLICATION-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3) | 其他三场能否先在CPU准备完整MOSS输入？ | 50测试／Lean／1,971来源；准备及独立复核退出0 | 三场完整5／11／7共23窗；CUDA未初始化，默认提示和实际生成上限不变 | 3特征／3解码，0生成／参考／评分；补齐Diarizen后另登记23次MOSS默认基线 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SUPPLY3) | 其他三场是否具备同契约复验输入？ | 34测试／342来源；唯一供给检查退出0，音频合同全部通过 | Bmr022／Bns002／Btr001合计218.567分钟，潜在MOSS 5／11／7调用；已绑定清单未供同契约基线，现有Sortformer不是Diarizen | 另登记CPU准备、完整MOSS默认基线及同契约Diarizen，再选约100目标；0新模型／特征／解码／参考／评分，非确认 |
