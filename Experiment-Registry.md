@@ -6,10 +6,12 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100) | 冻结补漏方法在另外三场完整会议是否有净收益？ | 已登记和实现；111离线测试／三Lean通过，未冻结或调用模型 | 同ICSI三场218.567分钟，自动34／33／33目标；原MOSS全文不变，DiCoW v3.3只补全局无文字时间 | 父基线与选样齐备后先100份CPU特征再100调用；六次完整回放后唯一6包18指标评分，不晋级基线 |
-| [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100) | 在新结果评分前，如何自动固定三场100条补录目标？ | 已登记；34离线测试／Lean通过，等待默认基线完成 | 原说话人＋时间顺序、跨三场轮转34／33／33；合成测试证实词面变化不影响选择 | 本项0模型／声音／参考／评分；供给失败停止，不补齐或调门，再另登记实际工具调用 |
-| [MOSS-GLOBAL-GAP-BASELINE-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#中断恢复) | 保留20份完整结果后，能否原样补齐中断基线？ | 已授权；89测试／2,453来源冻结；20段缓存已提交、首个新生成窗运行中，未封存／评分 | 同ICSI三场23窗；20保存输出＋Btr001末3窗新生成；完整输入及模型不变 | 至少20 GiB显存后只3次生成，三场6次回放；0参考／评分，随后另登记父报告适配 |
-| [MOSS-GLOBAL-GAP-REPLICATION-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3) | 其他三场完整默认工程基线能否复现？ | 62测试／2,302来源；20/23窗完成、21窗开始；WSL重启后原进程消失，恢复已授权，等待资源与封存，三场未封存 | MOSS 0.9B默认提示，23窗，不重新提取特征；原声学身份及边界组装 | 保留20份完整结果；已另登记3调用恢复，89测试通过；三场6次回放及0参考基线封存后再做100目标 |
+| [MOSS-DICOW-GLOBAL-GAP-RECOVERY-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后的100条补漏实验) | 恢复基线后原补漏方法是否降低三场整会错误？ | 已登记和实现；125离线测试／三Lean通过；E盘未挂载，未冻结或运行 | 同ICSI三场218.567分钟、100目标；只改父接口，科学函数与原DEV100一致 | E盘接入后冻结，CPU特征先行，再100 DiCoW；六次整会回放后唯一6包18指标读数 |
+| [MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100) | 冻结补漏方法在另外三场完整会议是否有净收益？ | 旧父接口版本保留；未冻结或调用模型 | 同ICSI三场218.567分钟，自动34／33／33目标；原MOSS全文不变，DiCoW v3.3只补全局无文字时间 | 旧接口要求不中断23次新调用，不伪造账目；由恢复版DEV100承接，规则与门不变 |
+| [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100) | 在新结果评分前，如何自动固定三场100条补录目标？ | 旧父接口版本保留；34离线测试／Lean通过，未运行 | 原说话人＋时间顺序、跨三场轮转34／33／33；合成测试证实词面变化不影响选择 | 恢复版已直接复用本项算法选好100条；旧接口不再执行，不改旧文件 |
+| [MOSS-DICOW-GLOBAL-GAP-RECOVERY-SELECTOR100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后选样) | 恢复报告能否接入原固定100目标选样？ | 完成；46测试／Lean／2,547来源；唯一选样通过 | 同三场34／33／33条；核心161.114秒、带上下文561.114秒，100条条件检查全通过 | 0模型／声音／参考／评分；已另登记恢复版100条工具复验，门和目标不变 |
+| [MOSS-GLOBAL-GAP-BASELINE-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#中断恢复) | 保留20份完整结果后，能否原样补齐中断基线？ | 已授权；89测试／2,453来源；23窗恢复完成、三场6次完整回放一致，已封存 | 同ICSI三场23窗；20保存输出＋Btr001末3窗新生成；完整输入及模型不变 | 20复用＋3新生成；含旧中断24总尝试；0参考／评分；恢复版选样完成，工具实验待E盘接入 |
+| [MOSS-GLOBAL-GAP-REPLICATION-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3) | 其他三场完整默认工程基线能否复现？ | 原23窗任务中断保留：20完成、21开始；完整结果已由恢复任务补齐并封存 | MOSS 0.9B默认提示，23窗，不重新提取特征；原声学身份及边界组装 | 原文件不改；20复用＋3新生成及六次回放见恢复任务；0参考／评分 |
 | [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3-V2) | 前置检查加载修复后能否补齐三场同契约预测？ | 54测试／2,233来源；三场已于10月4日完成，退出0，10月10日完成回执重新核验一致 | 唯一变更为加载原检查文件，模型／参数／环境不变，不安装依赖 | 0ASR／参考／评分；保存原始RTTM和成本，不是准确率结果 |
 | [DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3](DIARIZEN-GLOBAL-GAP-REPLICATION-ACTIVITY3) | 三场能否准备同契约说话人预测？ | 52测试／2,230来源；前置导入失败，0模型调用 | 无关工具包导入缺少editdistance；未加载Diarizen | 保留失败，不重跑，另登记仅修复加载方式的V2 |
 | [MOSS-GLOBAL-GAP-REPLICATION-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-INPUTS3) | 其他三场能否先在CPU准备完整MOSS输入？ | 50测试／Lean／1,971来源；准备及独立复核退出0 | 三场完整5／11／7共23窗；CUDA未初始化，默认提示和实际生成上限不变 | 3特征／3解码，0生成／参考／评分；补齐Diarizen后另登记23次MOSS默认基线 |
