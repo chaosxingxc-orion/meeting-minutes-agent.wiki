@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-IDENTITY-RESIDUAL-SUPPLY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十场补词片段供给检查) | 十场完整基线能否按原规则准备1000条补词输入？ | 已登记，离线检查与来源冻结中；尚未统计 | 复用ICSI十场579.50分钟、MOSS 0.9B及Diarizen封存输出；0新模型／答案／评分 | 先唯一一次统计合法片段及局部身份支持；不足不凑量，DiCoW与整会评分另放行 |
 | [DIARIZEN-IDENTITY-DOMAIN-RECOVERY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#已授权的边界恢复) | 复用原始预测并裁去录音外活动，能否继续完整基线？ | 完成退出0；98检查及Lean通过，10场转换独立复算一致 | 8新＋2复用＝10整会任务；5裁剪、1空交集删除，原始RTTM及失败保留 | 前端已退出，MOSS接入冻结及生成已启动；0答案／评分，不是身份准确率 |
 | [RECORDING-DOMAIN-CLIPPING-CLAIM](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#录音范围裁剪的证明边界) | 裁去录音外的预测是否损失录音内身份依据？ | 8项Lean命题编译通过；本项只给数学设计，实际修复由上行承接 | 查询完全在真实录音内时，活动交集及仅依赖该交集的计算不变；不证明WER或完整trace不变 | 修复已获准；继续核验真实转换、标签集合、回放和总调用账目 |
 | [MOSS-IDENTITY-BASELINE10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#已授权的边界恢复) | 十场完整默认基线能否供后续漏词实验使用？ | 工程门通过并封存；63/63生成、10/10整会、20/20缓存回放一致，退出0 | 完整输出、trace及session已保存；0重试／新增特征／参考正文／评分；不是精度收益 | 另登记零模型残差与局部身份支持供给审计，再决定约1000目标开发；不直接放行DiCoW或评分 |
