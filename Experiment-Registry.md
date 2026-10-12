@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-DICOW-IDENTITY-GATED-PAIR-SEALED-READ100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#已封存输出评分准备) | 保留2次空输出弃用后，完整系统是否更准确？ | 入口已冻结；26测试及真实完整输出核对通过，待评分授权 | 原100结果、三臂完整输出及trace未变；0模型、0参考、0评分 | 授权后一次9包27指标；不删除2条、不修改输出、不冒称原接口门通过 |
 | [MOSS-DICOW-IDENTITY-GATED-PAIR-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#身份前置对照新供给) | 调用前检查当前窗口身份支持，能否减少补词伤害？ | 100特征／100生成及完整回放完成；98接口通过，评分前停止 | 2条空原生输出已保持基线；S2补13片段、S3补11片段，尚无WER结论 | 不重跑模型；如另登记已封存输出的只读评分，须保留原停止状态和2条拒绝记录 |
 | [MOSS-DICOW-IDENTITY-GATED-PAIR-SUPPLY100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#身份前置对照新供给) | 新100输入能否在不重复旧音频的情况下检验身份前置检查？ | 完成；7离线检查与Lean通过 | 完整输入互斥181条；固定100条，三场34／33／33；92局部支持、7仅整场、1无支持 | 0模型／音频／答案／评分；转入已授权新对照，不复评旧100 |
 | [MOSS-DICOW-IDENTITY-SUPPORT-AUDIT100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#百目标身份支持审计) | 100个工具目标是否有与MOSS一致的运行时身份支持？ | 完成；20测试、10来源冻结，原绑定几何复算通过 | 100目标：71当前窗口支持、18仅整场、11无支持；15采用中9／1／5 | 0模型／音频／参考／评分，未改输出；身份供给诊断不是WER收益；新方法须新目标完整delta |
