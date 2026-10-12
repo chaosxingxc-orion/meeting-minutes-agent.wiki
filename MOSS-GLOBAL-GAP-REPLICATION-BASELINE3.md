@@ -140,4 +140,6 @@ Bns002四次采用全部属于无支持类别。Bmr022的“you know”目标虽
 
 7项离线检查和Lean编译通过，没有新模型、音频、参考或评分调用。供给报告SHA256为 `d48cc5d129811b46a6bf01566fb6e175526c1089661c7887278106ccc35c89bb`。Lean也给出了身份支持为真但词错误增加的反例，不能用身份检查代替精度验证。
 
-用户已放行完整对照 `MOSS-DICOW-IDENTITY-GATED-PAIR-DEV100`。输入为上述三场ICSI完整会议（218.567分钟）及新100个小音频输入；基线为MOSS 0.9B整会转写，工具为DiCoW v3.3。先CPU特征预计算，再运行100次新生成；原补漏S2使用全部100条，身份前置S3只允许92条。三臂输出封存后唯一一次整会评分，共9包27指标；普通WER、cpWER和近似ORC-WER都与同一S0比较。当前登记与工程准备不代表已经获得收益，计划见 `docs/plans/2026-10-12-moss-dicow-identity-gated-pair-dev100.md`。
+用户已放行完整对照 `MOSS-DICOW-IDENTITY-GATED-PAIR-DEV100`。输入为上述三场ICSI完整会议（218.567分钟）及新100个小音频输入；基线为MOSS 0.9B整会转写，工具为DiCoW v3.3。先CPU特征预计算，再运行100次新生成；原补漏S2使用全部100条，身份前置S3只允许92条。三臂输出封存后唯一一次整会评分，共9包27指标；普通WER、cpWER和近似ORC-WER都与同一S0比较。计划见 `docs/plans/2026-10-12-moss-dicow-identity-gated-pair-dev100.md`。
+
+运行已启动：47项离线测试及Lean编译通过，100次CPU特征预计算完成（46.58秒，0转写模型调用），DiCoW生成进行中，尚无新效果结论。源码锁SHA256为 `a5c7fb356bb2b001755b06727d27ce49bec55d991bc6c86df4db4a203b560f47`。原冻结文件未修改，旧100条没有重跑。
