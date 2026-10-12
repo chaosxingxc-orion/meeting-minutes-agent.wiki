@@ -6,7 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-DICOW-GLOBAL-GAP-RECOVERY-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后的100条补漏实验) | 恢复基线后原补漏方法是否降低三场整会错误？ | 10月12日已冻结2,584来源；125测试／三Lean通过；100份CPU特征完成 | 同ICSI三场218.567分钟、100目标；只改父接口，科学函数与原DEV100一致 | 0模型／答案调用；待至少12 GiB空闲显存后100 DiCoW，六次整会回放后唯一6包18指标读数 |
+| [MOSS-DICOW-GLOBAL-GAP-RECOVERY-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后的100条补漏实验) | 恢复基线后原补漏方法是否降低三场整会错误？ | 10月12日生成阶段工程失败，退出1；72原生结果／71补词结果保存，0重试 | 同三场固定100目标；原生接口72/72通过，1.05秒边界相减多约1.1e-14秒，被补词协议拒绝 | 0答案／评分；不重跑或改原冻结文件；仅坐标表示修复和28剩余调用需另登记授权 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100) | 冻结补漏方法在另外三场完整会议是否有净收益？ | 旧父接口版本保留；未冻结或调用模型 | 同ICSI三场218.567分钟，自动34／33／33目标；原MOSS全文不变，DiCoW v3.3只补全局无文字时间 | 旧接口要求不中断23次新调用，不伪造账目；由恢复版DEV100承接，规则与门不变 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-SELECTOR100) | 在新结果评分前，如何自动固定三场100条补录目标？ | 旧父接口版本保留；34离线测试／Lean通过，未运行 | 原说话人＋时间顺序、跨三场轮转34／33／33；合成测试证实词面变化不影响选择 | 恢复版已直接复用本项算法选好100条；旧接口不再执行，不改旧文件 |
 | [MOSS-DICOW-GLOBAL-GAP-RECOVERY-SELECTOR100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后选样) | 恢复报告能否接入原固定100目标选样？ | 完成；46测试／Lean／2,547来源；唯一选样通过 | 同三场34／33／33条；核心161.114秒、带上下文561.114秒，100条条件检查全通过 | 0模型／声音／参考／评分；已另登记恢复版100条工具复验，门和目标不变 |
