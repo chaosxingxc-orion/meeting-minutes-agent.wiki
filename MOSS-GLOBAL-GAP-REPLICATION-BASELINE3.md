@@ -225,6 +225,18 @@ CPU特征准备方案直接复用已跑通的MOSS流程：在meeting-moss-transc
 
 专用环境47项离线检查通过。合成假processor覆盖实际缓存构建、无pickle序列化与独立读取核对；实际十场执行循环也经注入测试，确认真实计数、容量预留、源身份与窗口完整性。未授权prepare在解码和processor入口前拒绝；已有缓存不覆盖。另有检查针对帧数、提示词、dtype／数组内容和CUDA状态，测试不使用真实音频或模型。
 
-当前只有源码／配置／输入／模型文件／环境锁，**真实波形尚未解码，特征缓存尚未生成，没有新转写或评分**。授权后才执行10次CPU整会准备，随后另一个CPU进程独立核对63窗，0额外波形解码和0模型调用。此CPU入口不包含Diarizen和63次MOSS生成；它们仍需对应运行入口及预算，不以工程检查代替实验效果。
+用户已明确放行10次CPU准备、最多10次Diarizen整会处理和63次MOSS生成。CPU准备及另进程独立核对已完成：10次特征计算、10次波形解码、全部63窗通过，准备耗时271.98秒。独立复核0额外波形解码，两阶段均0转写模型、0参考正文、0评分，CUDA未初始化。缓存已经可用，但还不能据此判断转写精度。
 
-配置为 `configs/probes/icsi/2026-10-12-moss-identity-cpu-inputs10.json`，计划为同日期的 `docs/plans/2026-10-12-moss-identity-cpu-inputs10.md`。CPU源码锁SHA256为 `c8a491466d5a5707ab7bbff870d1de38bc035ce512c81f72241cdf5d552fca5e`。等待用户明确回复运行预算，自动目标续跑不视为模型或波形准备授权。
+配置为 `configs/probes/icsi/2026-10-12-moss-identity-cpu-inputs10.json`，计划为同日期的 `docs/plans/2026-10-12-moss-identity-cpu-inputs10.md`。CPU源码锁SHA256为 `c8a491466d5a5707ab7bbff870d1de38bc035ce512c81f72241cdf5d552fca5e`。完成报告SHA256为 `d2c2db9861ab03d6d3df6d643c2da86ef743216b7fd9e0d7863c9112cff95e08`，独立验证见对应检查目录的 `independent-verification.json`。原源码锁中的待授权状态保留为冻结时历史，实际执行许可记录在 `prepare-started.json`。
+
+## 十场完整基线运行
+
+这一轮先建立更多会议的完整基线，再判断冻结的身份前置补漏方法是否有足够目标做稳定性实验。数据是同一批ICSI十场训练角色开发会议，共579.50分钟；不是独立确认，也不改变统一工程候选。
+
+已经登记两个后续任务：`DIARIZEN-IDENTITY-ACTIVITY10`最多处理10场完整录音，生成说话人活动；`MOSS-IDENTITY-BASELINE10`运行63个完整覆盖窗口，生成基础转写。两项新增入口合计43项离线检查通过，其中合成数据实际经过十场循环、63窗真实SDK运行和20次从空状态的缓存回放。Diarizen独立冻结套件66项通过，正在逐场运行；MOSS将在真实前端完成后锁定其RTTM及特征输入。
+
+运行顺序是CPU准备与独立验证 → Diarizen单独进程 → MOSS单独进程 → 每场两次SDK缓存回放。Diarizen复用现有分割与speaker embedding资产、seed 0、weights-only加载；“10次”是整会pipeline任务数，内部forward数量没有原生统计。首次冻结检查因专用环境没有pytest而在模型前退出，现改用已有MOSS环境做离线测试，前端模型环境及依赖没有变化；说明保存于 `docs/checks/2026-10-12-identity10-entry-preflight/README.md`。
+
+MOSS为Transcribe Diarize 0.9B，版本仍是 `704aa4a9c304e8520be88901e0d1960158ef5b15`。模型输入只有当前窗口音频特征和发布方默认提示词，不加历史转写、Memory、姓名或答案。Diarizen只用于生成后的组身份对齐。生成使用BF16、sdpa、greedy单beam及65536输出token上限；逐窗保存原始token和文本，逐场保存完整结果、动作、成本及session状态。
+
+本轮不新增DiCoW调用，不读参考正文、不评分。通过只能说明基线工程执行完整，不能报告WER收益。封存后才统计真实漏词目标和当前窗口身份支持数量，再决定约1000目标开发是否可行。计划为 `docs/plans/2026-10-12-diarizen-identity-activity10.md` 与 `docs/plans/2026-10-12-moss-identity-baseline10.md`。

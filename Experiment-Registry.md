@@ -6,7 +6,9 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-IDENTITY-CPU-INPUTS10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场CPU执行入口) | 已锁输入能否按原协议执行CPU特征准备和独立验证？ | 可执行入口已冻结；专用MOSS Conda的47检查通过，待实际运行授权 | 复用原验证器；实际10场循环及缓存函数经合成测试；未解码真实波形或初始化GPU | 授权后10次CPU特征／解码并验证63窗；0转写模型及评分；MOSS生成须独立预算与入口 |
+| [MOSS-IDENTITY-BASELINE10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场完整默认基线能否供后续漏词实验使用？ | 已授权63次生成；执行入口及两次整会回放已离线测试，待前端完成后冻结 | 同ICSI十场9.66小时；MOSS 0.9B默认提示＋CPU缓存，生成后绑定Diarizen | 完成63窗及20次零模型SDK回放后封存；0DiCoW／参考正文／评分 |
+| [DIARIZEN-IDENTITY-ACTIVITY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场能否提供固定说话人活动？ | 已授权；66检查通过、执行入口已冻结，正在逐场运行 | 复用已审查Diarizen与专用Conda，不安装依赖；次数指整会任务而非内部forward | 逐场预测RTTM，退出后才加载MOSS；不代表说话人准确率 |
+| [MOSS-IDENTITY-CPU-INPUTS10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场CPU执行入口) | 已锁输入能否按原协议执行CPU特征准备和独立验证？ | 完成；10次特征／解码、63窗及另进程独立验证通过 | CPU准备271.98秒；0转写模型、0参考、0评分、CUDA未初始化 | 接入已授权十场Diarizen及63次MOSS基线，保持冻结输入 |
 | [MOSS-IDENTITY-INPUT-LOCK10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场输入锁与特征方案) | 10场完整输入和63窗能否固定后供基线运行？ | 完成；35测试；10份音频双哈希及67组参考文件名通过 | 63窗全覆盖；通用Lean编译通过；CPU特征方案就绪但未执行 | 待授权10次CPU准备、最多10次Diarizen整会处理和63次MOSS生成；0新模型／特征／评分 |
 | [MOSS-IDENTITY-CANDIDATE-DEVELOPMENT-SUPPLY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#下一批十场开发供给) | 身份前置候选能否准备另一批完整开发会议？ | 完成；11测试和Lean通过；10份WAV头可用，0模型／评分 | 75场中允许开发52，排除6个MOSS声明后46；固定10场9.66小时，规划63个MOSS窗 | 实际工具目标数未知；先另登记完整基线／前端预算，不承诺1000条，不触碰受保护23场 |
 | [MOSS-DICOW-IDENTITY-GATED-PAIR-SEALED-READ100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#三臂整会评分结果) | 保留2次空输出弃用后，完整系统是否更准确？ | 已完成一次9包27指标，0新模型；S3四项开发门通过 | 对S0普通错误−8、cp−4、近似ORC−9；三场普通−1／−4／−3；收益仅0.0190点 | 小规模开发候选，不晋级基线；Bmr022 cp仍+6；先审计新开发供给，不在本批调门 |
