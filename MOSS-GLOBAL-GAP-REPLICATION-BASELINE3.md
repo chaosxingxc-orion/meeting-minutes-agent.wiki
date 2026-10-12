@@ -365,3 +365,13 @@ Bmr007整会文件SHA256为 `39833ee6d77f060c8a86e067c7f84e326ab7b5a1c414278d14f
 工程结论是固定音频与评分文件契约已就绪，没有新WER、转写bad case或说话人准确率结论。原871条供给门失败保持不变；是否增加足够合法片段，须等五场基线完成后统计。下一步5次CPU准备、5次Diarizen、28次MOSS及10次缓存回放仍待明确放行，DiCoW和评分不在这份预算内。
 
 中文计划为 `docs/plans/2026-10-13-moss-identity-input-lock5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-input-lock5`。报告SHA256为 `43b0261709c5ee95b826d7755e9ecf78f38ad7e9357b513370880f630f90322a`，运行时清单为 `e189f26bc393b23f2e51930172da43bff625b78b35116dfedc5c450f56c39027`。47项离线检查及通用Lean通过，当前统一工程候选不变。
+
+## 五场CPU准备入口
+
+五场输入锁已经完成，CPU准备入口现已实现。数据仍为ICSI开发会议Bed011、Bmr019、Bro008、Bed009、Bmr024，共254.11分钟、28窗。复用原共享缓存工具和processor加载方式；MOSS 0.9B默认提示词与提交、600秒核心及前后60秒上下文不变，不复制一套特征提取或切片算法。
+
+63项离线检查通过，使用合成provider检验五场调度、28窗账目、独立验证不再准备、授权前拒绝以及来源、prompt、缓存和容量漂移。新任务只允许WSL主Conda环境。真实运行获准后每场只解码和提取一次，再从完整mel派生窗口；独立验证在另进程核对所有28窗，0新增音频解码。
+
+当前只有入口实现和离线测试，尚未提取真实特征，也未调用模型、读取参考正文或评分。来源冻结完成后继续等明确放行，不把配置的5次预算当作授权。5次Diarizen、28次MOSS及10次缓存回放仍属后续阶段，DiCoW和评分不在该预算内。
+
+方案为 `docs/plans/2026-10-13-moss-identity-cpu-inputs5.md`，入口为 `scripts/prepare_moss_identity_inputs5.py`。证据目录为 `docs/checks/2026-10-13-moss-identity-cpu-inputs5`，当前待来源冻结。
