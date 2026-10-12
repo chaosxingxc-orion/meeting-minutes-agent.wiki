@@ -255,6 +255,16 @@ MOSS为Transcribe Diarize 0.9B，版本仍是 `704aa4a9c304e8520be88901e0d196015
 
 Bed005的最后1.600秒预测中，真实录音内还有0.536秒，因此建议保留这一部分，只排除超出的1.064秒。Lean也核验了对应8576帧保留、17024帧排除的精确算术。本轮没有生成裁剪后的真实RTTM，也没有修改运行入口或重新调用模型。
 
-证明不意味着说话人预测正确，更不意味着WER改善。它没有形式验证Python解析器、整个身份绑定流程或完整trace。若移除完全位于录音外的标签，诊断字典的键仍可能改变；未来实现必须明确记录这些变化，不能声称全部trace字节不变。运行修复依旧等待上一条确认。
+证明不意味着说话人预测正确，更不意味着WER改善。它没有形式验证Python解析器、整个身份绑定流程或完整trace。若移除完全位于录音外的标签，诊断字典的键仍可能改变；实现必须明确记录这些变化，不能声称全部trace字节不变。本项编译时尚未授权修复，随后用户已明确确认，实际执行由下节的新恢复任务承接。
 
 证明为 `formal/RecordingDomainClippingBoundary.lean`，计划为 `docs/plans/2026-10-12-recording-domain-clipping-claim.md`，编译记录为 `docs/checks/2026-10-12-recording-domain-clipping-claim/compile-receipt.json`。Lean 4.12.0退出0，无sorry或自定义axiom；证明文件SHA256为 `28309986c1e1a5e077cafca4c4ec23b38ddfd1f7c7601e38c51ba973d1f4c658`。
+
+## 已授权的边界恢复
+
+用户已明确允许时间边界修复并继续。新任务 `DIARIZEN-IDENTITY-DOMAIN-RECOVERY10` 保留失败父任务及原始RTTM，只从已有两场原始预测生成派生活动，并对剩余八场进行新的整会处理。总预算仍为十次前端任务及63次MOSS生成，不追加DiCoW、答案读取或评分。
+
+实现使用精确分数，不加容差：活动与真实录音范围取交集，仍在录音内的部分保留，空交集删除，每次裁剪及原始标签均可核对。新增32项离线检查通过，覆盖Bed005精确尾段、合法输入与原解析器一致、域外区间、畸形输入，以及100组随机录音内查询的重合时长和多数判定不变；实际恢复循环也确认只联系八场、前两场复用。随机测试是实现证据，不代替Lean命题或WER验证。
+
+新前端完成并退出后，`scripts/moss_identity_baseline10_domain_entry.py` 独立从原始RTTM复算派生活动，再锁定新前端报告接入原MOSS任务。原MOSS配置及生成、解析、身份绑定和SDK回放代码均不修改；它此前未启动，因此不登记第二份63次预算。操作调度按前端run → MOSS freeze → generate → seal各执行一次，任何失败都停止，日志及子进程PID保存在 `docs/checks/2026-10-12-identity10-domain-flight`。
+
+当前恢复入口正在冻结，尚未新调用模型。计划为 `docs/plans/2026-10-12-diarizen-identity-domain-recovery10.md` 与 `docs/plans/2026-10-12-moss-identity-baseline10-domain-entry.md`。这些仍是十场ICSI开发会议的工程基线准备，不是独立确认或方法收益。
