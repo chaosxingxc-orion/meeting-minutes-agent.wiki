@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-DICOW-GLOBAL-GAP-COORDINATE-RECOVERY100-V2](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复入口修订版) | 修复缓存入口后能否完成同一100目标？ | 已登记；89离线检查通过，新增实际入口回归；待正式冻结 | V1加载模型但0新生成；只修变量重名与Path类型，原失败保留 | 同一授权72缓存＋28新生成，0新增特征；完成封存和六次回放后唯一评分 |
 | [MOSS-DICOW-GLOBAL-GAP-COORDINATE-RECOVERY100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#坐标表示修复恢复) | 修复边界数值表示后能否完成同一100目标？ | 用户已授权；87离线检查通过，帧坐标Lean编译通过；待正式冻结 | 71成功补词结果值级不变、72原生结果可复用；只生成剩余28条，0新特征／裁片 | 原失败保留；空状态SDK重建、六次回放后唯一整会评分；不改效果门 |
 | [MOSS-DICOW-GLOBAL-GAP-RECOVERY-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复后的100条补漏实验) | 恢复基线后原补漏方法是否降低三场整会错误？ | 10月12日生成阶段工程失败，退出1；72原生结果／71补词结果保存，0重试 | 同三场固定100目标；原生接口72/72通过，1.05秒边界相减多约1.1e-14秒，被补词协议拒绝 | 0答案／评分；不重跑或改原冻结文件；仅坐标表示修复和28剩余调用需另登记授权 |
 | [MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100](MOSS-DICOW-GLOBAL-GAP-REPLICATION-DEV100) | 冻结补漏方法在另外三场完整会议是否有净收益？ | 旧父接口版本保留；未冻结或调用模型 | 同ICSI三场218.567分钟，自动34／33／33目标；原MOSS全文不变，DiCoW v3.3只补全局无文字时间 | 旧接口要求不中断23次新调用，不伪造账目；由恢复版DEV100承接，规则与门不变 |
