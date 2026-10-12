@@ -6,6 +6,8 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-DICOW-IDENTITY-GATED-PAIR-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#身份前置对照新供给) | 调用前检查当前窗口身份支持，能否减少补词伤害？ | 已授权并登记；冻结工程中 | 同三场新100条，S0／原补漏S2／身份前置S3；S3允许92条、跳过8条 | 100次新特征和DiCoW生成；封存后一次9包27指标；尚无新效果结论 |
+| [MOSS-DICOW-IDENTITY-GATED-PAIR-SUPPLY100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#身份前置对照新供给) | 新100输入能否在不重复旧音频的情况下检验身份前置检查？ | 完成；7离线检查与Lean通过 | 完整输入互斥181条；固定100条，三场34／33／33；92局部支持、7仅整场、1无支持 | 0模型／音频／答案／评分；转入已授权新对照，不复评旧100 |
 | [MOSS-DICOW-IDENTITY-SUPPORT-AUDIT100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#百目标身份支持审计) | 100个工具目标是否有与MOSS一致的运行时身份支持？ | 完成；20测试、10来源冻结，原绑定几何复算通过 | 100目标：71当前窗口支持、18仅整场、11无支持；15采用中9／1／5 | 0模型／音频／参考／评分，未改输出；身份供给诊断不是WER收益；新方法须新目标完整delta |
 | [MOSS-DICOW-GLOBAL-GAP-COORDINATE-RECOVERY100-V2](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#恢复入口修订版) | 修复缓存入口后能否完成同一100目标？ | 完成；161检查／四Lean／2,924来源；六次回放一致，开发门失败 | 三场普通错误+1、cp+10、近似ORC−12；15采用补35词；Bns002普通+4 | 72复用＋28新生成；唯一6包18指标已完成；不扩1,000，先零模型身份路径审计 |
 | [MOSS-DICOW-GLOBAL-GAP-COORDINATE-RECOVERY100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#坐标表示修复恢复) | 修复边界数值表示后能否完成同一100目标？ | V1启动失败保留：159检查／四Lean／2,913来源；加载模型但0新生成 | 71成功补词结果值级不变、72原生结果可复用；只生成剩余28条，0新特征／裁片 | 零生成入口修订由V2承接；V2已完成但效果门失败，不重跑本项 |
