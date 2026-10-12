@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-IDENTITY-INPUT-LOCK10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场输入锁与特征方案) | 10场完整输入和63窗能否固定后供基线运行？ | 完成；35测试；10份音频双哈希及67组参考文件名通过 | 63窗全覆盖；通用Lean编译通过；CPU特征方案就绪但未执行 | 待授权10次CPU准备、最多10次Diarizen整会处理和63次MOSS生成；0新模型／特征／评分 |
 | [MOSS-IDENTITY-CANDIDATE-DEVELOPMENT-SUPPLY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#下一批十场开发供给) | 身份前置候选能否准备另一批完整开发会议？ | 完成；11测试和Lean通过；10份WAV头可用，0模型／评分 | 75场中允许开发52，排除6个MOSS声明后46；固定10场9.66小时，规划63个MOSS窗 | 实际工具目标数未知；先另登记完整基线／前端预算，不承诺1000条，不触碰受保护23场 |
 | [MOSS-DICOW-IDENTITY-GATED-PAIR-SEALED-READ100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#三臂整会评分结果) | 保留2次空输出弃用后，完整系统是否更准确？ | 已完成一次9包27指标，0新模型；S3四项开发门通过 | 对S0普通错误−8、cp−4、近似ORC−9；三场普通−1／−4／−3；收益仅0.0190点 | 小规模开发候选，不晋级基线；Bmr022 cp仍+6；先审计新开发供给，不在本批调门 |
 | [MOSS-DICOW-IDENTITY-GATED-PAIR-DEV100](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#身份前置对照新供给) | 调用前检查当前窗口身份支持，能否减少补词伤害？ | 原生成任务保留98接口通过、评分前停止状态 | 100生成已封存，2条空输出保持基线；后续独立评分已完成，见上行 | 不重跑或重写原停止记录；效果归属已授权独立评分任务 |
