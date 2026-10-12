@@ -374,4 +374,4 @@ Bmr007整会文件SHA256为 `39833ee6d77f060c8a86e067c7f84e326ab7b5a1c414278d14f
 
 当前只有入口实现和离线测试，尚未提取真实特征，也未调用模型、读取参考正文或评分。来源冻结完成后继续等明确放行，不把配置的5次预算当作授权。5次Diarizen、28次MOSS及10次缓存回放仍属后续阶段，DiCoW和评分不在该预算内。
 
-方案为 `docs/plans/2026-10-13-moss-identity-cpu-inputs5.md`，入口为 `scripts/prepare_moss_identity_inputs5.py`。证据目录为 `docs/checks/2026-10-13-moss-identity-cpu-inputs5`，当前待来源冻结。
+方案为 `docs/plans/2026-10-13-moss-identity-cpu-inputs5.md`，入口为 `scripts/prepare_moss_identity_inputs5.py`。证据目录为 `docs/checks/2026-10-13-moss-identity-cpu-inputs5`。2026年10月13日来源冻结已完成，63项离线检查再次通过；源码锁SHA256为 `7f39d10c1e6fe8fec28421388b186bec2d083a31d2c2988694b51952968f186b`。授权状态仍为等待明确放行，实际准备启动回执及工作目录均不存在；不是真实特征已完成，也没有新WER或bad case。
