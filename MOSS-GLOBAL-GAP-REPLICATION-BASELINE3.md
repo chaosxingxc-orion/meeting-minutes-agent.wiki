@@ -218,3 +218,13 @@ CPU特征准备方案直接复用已跑通的MOSS流程：在meeting-moss-transc
 下一步请求的范围是10次CPU整会特征准备／解码、最多10次整会Diarizen处理及63次MOSS基线生成，进程串行隔离，先特征再转写。**尚未授权或运行这批模型，不包含新增DiCoW、参考正文读取及评分。**基线完成后再统计真实工具目标，决定是否足够约1000条稳定性开发；不拿63个窗口冒充1000个样本。
 
 计划为 `docs/plans/2026-10-12-moss-identity-input-lock10.md`。输入报告SHA256为 `080d33ac8ca98a81fcd16ceda0e025eb3e57b2f4162be52075d2218fff300c24`；纯运行时输入清单SHA256为 `81762e6fc759d8806708ec8aeabc16cb87ac3f3c901a14e7cdd9afff831368c0`。参考文件名另存评分端清单，不进入运行时窗口。准备建议配置为同检查目录 `proposed-cpu-preparation.json`，正式执行需另登记完整运行入口及预算。
+
+## 十场CPU执行入口
+
+任务 `MOSS-IDENTITY-CPU-INPUTS10` 已登记并在meeting-moss-transcribe专用Conda中冻结，可执行入口为 `scripts/prepare_moss_identity_inputs10.py`。复用原三场流程的音频数组切片、完整特征和本地audio token验证器；新增的通用缓存助手不重写原冻结文件。将旧流程固定为3的任务计数改为本项真实10场／63窗计数，没有冒用旧CLI。
+
+专用环境47项离线检查通过。合成假processor覆盖实际缓存构建、无pickle序列化与独立读取核对；实际十场执行循环也经注入测试，确认真实计数、容量预留、源身份与窗口完整性。未授权prepare在解码和processor入口前拒绝；已有缓存不覆盖。另有检查针对帧数、提示词、dtype／数组内容和CUDA状态，测试不使用真实音频或模型。
+
+当前只有源码／配置／输入／模型文件／环境锁，**真实波形尚未解码，特征缓存尚未生成，没有新转写或评分**。授权后才执行10次CPU整会准备，随后另一个CPU进程独立核对63窗，0额外波形解码和0模型调用。此CPU入口不包含Diarizen和63次MOSS生成；它们仍需对应运行入口及预算，不以工程检查代替实验效果。
+
+配置为 `configs/probes/icsi/2026-10-12-moss-identity-cpu-inputs10.json`，计划为同日期的 `docs/plans/2026-10-12-moss-identity-cpu-inputs10.md`。CPU源码锁SHA256为 `c8a491466d5a5707ab7bbff870d1de38bc035ce512c81f72241cdf5d552fca5e`。等待用户明确回复运行预算，自动目标续跑不视为模型或波形准备授权。
