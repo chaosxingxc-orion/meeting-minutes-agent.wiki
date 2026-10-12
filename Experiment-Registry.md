@@ -6,8 +6,8 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-IDENTITY-BASELINE10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场完整默认基线能否供后续漏词实验使用？ | 已授权63次生成；执行入口及两次整会回放已离线测试，待前端完成后冻结 | 同ICSI十场9.66小时；MOSS 0.9B默认提示＋CPU缓存，生成后绑定Diarizen | 完成63窗及20次零模型SDK回放后封存；0DiCoW／参考正文／评分 |
-| [DIARIZEN-IDENTITY-ACTIVITY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场能否提供固定说话人活动？ | 已授权；66检查通过、执行入口已冻结，正在逐场运行 | 复用已审查Diarizen与专用Conda，不安装依赖；次数指整会任务而非内部forward | 逐场预测RTTM，退出后才加载MOSS；不代表说话人准确率 |
+| [MOSS-IDENTITY-BASELINE10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场完整默认基线能否供后续漏词实验使用？ | 已授权63次；因前端失败未启动，实际0生成 | 同ICSI十场9.66小时；MOSS 0.9B默认提示＋CPU缓存，生成后绑定Diarizen | 先修前端边界协议，再冻结生成；0DiCoW／参考正文／评分 |
+| [DIARIZEN-IDENTITY-ACTIVITY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场完整基线运行) | 十场能否提供固定说话人活动？ | 66检查通过；2原始整会预测完成、1验证通过，第二场边界越界停止 | Bed005末段超真实录音1.064秒；原始RTTM、回执及失败保留 | 待放行真实录音范围裁剪，复用2场、只处理剩余8场；总预算不增加 |
 | [MOSS-IDENTITY-CPU-INPUTS10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场CPU执行入口) | 已锁输入能否按原协议执行CPU特征准备和独立验证？ | 完成；10次特征／解码、63窗及另进程独立验证通过 | CPU准备271.98秒；0转写模型、0参考、0评分、CUDA未初始化 | 接入已授权十场Diarizen及63次MOSS基线，保持冻结输入 |
 | [MOSS-IDENTITY-INPUT-LOCK10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#十场输入锁与特征方案) | 10场完整输入和63窗能否固定后供基线运行？ | 完成；35测试；10份音频双哈希及67组参考文件名通过 | 63窗全覆盖；通用Lean编译通过；CPU特征方案就绪但未执行 | 待授权10次CPU准备、最多10次Diarizen整会处理和63次MOSS生成；0新模型／特征／评分 |
 | [MOSS-IDENTITY-CANDIDATE-DEVELOPMENT-SUPPLY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3#下一批十场开发供给) | 身份前置候选能否准备另一批完整开发会议？ | 完成；11测试和Lean通过；10份WAV头可用，0模型／评分 | 75场中允许开发52，排除6个MOSS声明后46；固定10场9.66小时，规划63个MOSS窗 | 实际工具目标数未知；先另登记完整基线／前端预算，不承诺1000条，不触碰受保护23场 |
