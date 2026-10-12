@@ -267,4 +267,6 @@ Bed005的最后1.600秒预测中，真实录音内还有0.536秒，因此建议�
 
 新前端完成并退出后，`scripts/moss_identity_baseline10_domain_entry.py` 独立从原始RTTM复算派生活动，再锁定新前端报告接入原MOSS任务。原MOSS配置及生成、解析、身份绑定和SDK回放代码均不修改；它此前未启动，因此不登记第二份63次预算。操作调度按前端run → MOSS freeze → generate → seal各执行一次，任何失败都停止，日志及子进程PID保存在 `docs/checks/2026-10-12-identity10-domain-flight`。
 
-当前恢复入口正在冻结，尚未新调用模型。计划为 `docs/plans/2026-10-12-diarizen-identity-domain-recovery10.md` 与 `docs/plans/2026-10-12-moss-identity-baseline10-domain-entry.md`。这些仍是十场ICSI开发会议的工程基线准备，不是独立确认或方法收益。
+恢复入口已冻结：98项离线检查通过，Lean再次编译退出0。两场原始RTTM及checkpoint许可域恢复均核验通过，Bdb001无需调整，Bed005仅一段取交集，原始RTTM字节不变。后台串行调度已经启动，前端正在逐场处理剩余会议；MOSS尚未启动。成功后会自动接入原63次生成及20次缓存回放，任何阶段失败都不会自动重试。实际状态与日志见 `docs/checks/2026-10-12-identity10-domain-flight`。
+
+计划为 `docs/plans/2026-10-12-diarizen-identity-domain-recovery10.md` 与 `docs/plans/2026-10-12-moss-identity-baseline10-domain-entry.md`。这些仍是十场ICSI开发会议的工程基线准备，不是独立确认或方法收益。
