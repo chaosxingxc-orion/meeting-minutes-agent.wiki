@@ -248,3 +248,13 @@ MOSS为Transcribe Diarize 0.9B，版本仍是 `704aa4a9c304e8520be88901e0d196015
 串行调度入口通过6项离线检查，实际在发现前端失败后停止，未执行MOSS冻结、生成或回放，实际MOSS调用为0。诊断没有新模型、波形解码、参考正文或评分。所有任务进程已退出。
 
 建议另登记时间转换修复：把预测区间与真实录音范围取交集，保存每次裁剪及原始RTTM；复用这两场原始预测，只处理剩余8场。总预算仍是10次Diarizen整会任务与63次MOSS生成，不增加调用。由于会改变已冻结的时间转换协议，当前等待这项修复决策，不静默放宽检查。详细记录见 `docs/checks/2026-10-12-identity10-entry-preflight/runtime-boundary-diagnosis.json`。
+
+### 录音范围裁剪的证明边界
+
+零模型任务 `RECORDING-DOMAIN-CLIPPING-CLAIM` 已完成8项Lean命题检查。通俗地说：如果身份匹配只看真实录音内的时间，裁掉录音以外的预测，不会丢失它本来能看到的活动时间。令录音范围为D、预测活动为A、查询范围为Q，且Q在D内，则 `(A ∩ D) ∩ Q = A ∩ Q`。任何仅依赖这个交集的计算都保持不变；时间类型不限于这个案例的帧数。
+
+Bed005的最后1.600秒预测中，真实录音内还有0.536秒，因此建议保留这一部分，只排除超出的1.064秒。Lean也核验了对应8576帧保留、17024帧排除的精确算术。本轮没有生成裁剪后的真实RTTM，也没有修改运行入口或重新调用模型。
+
+证明不意味着说话人预测正确，更不意味着WER改善。它没有形式验证Python解析器、整个身份绑定流程或完整trace。若移除完全位于录音外的标签，诊断字典的键仍可能改变；未来实现必须明确记录这些变化，不能声称全部trace字节不变。运行修复依旧等待上一条确认。
+
+证明为 `formal/RecordingDomainClippingBoundary.lean`，计划为 `docs/plans/2026-10-12-recording-domain-clipping-claim.md`，编译记录为 `docs/checks/2026-10-12-recording-domain-clipping-claim/compile-receipt.json`。Lean 4.12.0退出0，无sorry或自定义axiom；证明文件SHA256为 `28309986c1e1a5e077cafca4c4ec23b38ddfd1f7c7601e38c51ba973d1f4c658`。
