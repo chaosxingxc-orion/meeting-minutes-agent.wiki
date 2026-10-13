@@ -7,7 +7,7 @@
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
 | [MOSS-IDENTITY-BASELINE5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否完成同契约默认基线及重放？ | 已登记；68离线检查通过，28次生成已获准，待前端完成后冻结 | 固定MOSS 0.9B默认输入，5场254.11分钟、28窗；10次零模型SDK回放 | 串行前端→冻结→生成→封存；0 DiCoW／参考正文／评分，失败停止不重试 |
-| [DIARIZEN-IDENTITY-ACTIVITY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否提供同契约固定身份活动？ | 用户已放行；39离线检查通过，待CPU独立验证后冻结执行 | 复用原模型／专用Conda及录音域转换，预算5整会任务；0 ASR／参考正文／评分 | 前端退出后接入28次MOSS生成和10次SDK回放，不重复原十场 |
+| [DIARIZEN-IDENTITY-ACTIVITY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否提供同契约固定身份活动？ | 39检查及Lean冻结通过；串行调度已启动，前端首场运行中 | 实际PID与启动回执已核验；预算5整会任务，0 ASR／参考正文／评分 | 前端退出后接入28次MOSS生成和10次SDK回放；任一步失败停止，不重试 |
 | [MOSS-IDENTITY-CPU-INPUTS5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场CPU准备入口) | 五场特征准备与独立验证能否复用原工具？ | 完成；5场28窗及另进程独立验证通过 | 实际5次特征／解码，120.43秒；验证0新增解码，0 CUDA／ASR／参考正文／评分 | 前端39检查及Lean已冻结；执行已授权5次Diarizen与28次MOSS及10次回放 |
 | [MOSS-IDENTITY-INPUT-LOCK5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场补充会议的输入锁定) | 固定五场音频字节、28窗及评分文件名能否锁定？ | 完成退出0；47检查及通用Lean通过 | 5份音频双哈希一致，28核心窗全覆盖，37组评分文件名配对；0模型／特征／参考正文／评分 | 输入已锁；5次CPU准备＋5次Diarizen＋28次MOSS及10次缓存回放仍待明确放行 |
 | [MOSS-IDENTITY-SUPPLEMENT-SUPPLY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#补充五场会议的准备) | 能否固定另外五场开发会议及基线成本，补充原1000条实验？ | 完成退出0；29检查通过，5份音频头可用 | 开发候选36场中按原ID算法固定5场254.11分钟，预计28个MOSS窗；0新模型／答案／评分 | 另登记输入锁，请求5次CPU准备＋5次Diarizen＋28次MOSS及10次缓存回放；实际片段数未知 |
