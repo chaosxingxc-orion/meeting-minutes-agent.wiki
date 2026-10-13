@@ -386,7 +386,11 @@ Diarizen新任务已登记，39项离线检查通过。沿用原已审计的分�
 
 前端计划为 `docs/plans/2026-10-13-diarizen-identity-activity5.md`，证据目录为 `docs/checks/2026-10-13-diarizen-identity-activity5`。CPU准备实际5次解码／特征完成，耗时120.43秒，五场及28窗独立验证通过且0新增解码；CPU报告SHA256为 `db38ce1d7c0aa65d5b0073f3fa59d5e08bd18b280b4f2244125903206f9d287f`。前端39检查及Lean已冻结，来源锁为 `357030f4d3aab82fc16f49d343d480aedf37734d8e984dbd685161ef1022a630`。
 
-完整MOSS基线计划为 `docs/plans/2026-10-13-moss-identity-baseline5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-baseline5`。68项离线检查通过，包括五场实际SDK调度、28次合成接触和10次从空状态缓存回放；这不是28次真实生成已经完成。串行入口 `scripts/run_identity5_flight.py --authorized` 已启动，阶段顺序为前端run → MOSS freeze → generate → seal，各执行一次。最新核验前端已完成Bed011与Bmr019，2/5场，第三场处理中；调度器及子进程仍在运行，未发现失败退出记录。调度证据与日志在 `docs/checks/2026-10-13-identity5-flight`。GPU不足或任何失败都停止，不重试、不进入评分；任务仍是开发基线准备，不是准确率结论或独立确认。
+前端五场已完成并退出0：预测组数依次10、8、5、6、9，保留活动区间依次1399、1826、933、1215、1300。共6673个原生区间全部保留，仅Bmr019最后一段裁去录音外0.1343125秒；没有删除区间或改变保留标签集合。每场派生活动均从原始RTTM独立复算一致，实际5次原始整会任务及5次初始化；模型内部前向次数未知，0 ASR／参考正文／评分。报告SHA256为 `25c48b6b32fe4ae2983b0e96e131027f44c28ed69a4cc30dc9250bd3f47ce03b`，与完成回执一致。这些组数不是说话人准确率，裁剪也不是纠正词错误。
+
+完整MOSS基线计划为 `docs/plans/2026-10-13-moss-identity-baseline5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-baseline5`。前端退出后，MOSS来源冻结及68项离线检查完成并退出0；实际生成已启动，首窗Bed011窗口0已完成并保存原始结果和协议记录。28次是总预算，不是已完成次数；生成、原生协议和10次SDK回放仍须全部完成后才封存。
+
+串行入口 `scripts/run_identity5_flight.py --authorized` 的前端与冻结阶段均退出0，当前生成进程PID2409已核验运行；PID仅是该次观察，不代替后续进程或退出检查。日志和调度证据在 `docs/checks/2026-10-13-identity5-flight`。没有重启、重试、DiCoW、参考正文读取或评分。本轮仍是开发基线准备，不是准确率结论、独立确认或统一基线晋级。
 
 ## 十五场联合供给预登记
 
