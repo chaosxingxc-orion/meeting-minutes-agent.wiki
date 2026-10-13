@@ -6,10 +6,10 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-IDENTITY-RESIDUAL-SUPPLY15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十五场联合供给预登记) | 原十场加固定五场能否供给1000条稳定性输入？ | 已预登记；25离线检查通过，未冻结／未统计 | 复用原算法，十五场833.60分钟、91窗；旧871条必须逐值复现，0新增模型／答案／评分 | 等五场完整基线及10次SDK回放封存，再锁两批哈希并唯一统计；不足不凑量 |
-| [MOSS-IDENTITY-BASELINE5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否完成同契约默认基线及重放？ | 68检查及来源冻结通过；实际生成已启动，首窗完成 | 前端退出0；固定MOSS 0.9B默认输入，5场254.11分钟、28窗预算，未封存 | 28窗完整后执行10次零模型SDK回放；0 DiCoW／参考正文／评分，失败停止不重试 |
-| [DIARIZEN-IDENTITY-ACTIVITY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否提供同契约固定身份活动？ | 完成5/5并退出0；39检查及Lean通过 | 6673原生区间全部保留，1段裁去录音外0.134秒；独立复算一致；0 ASR／参考正文／评分 | 前端已退出，MOSS冻结通过并开始28窗生成；预测组数不是准确率 |
-| [MOSS-IDENTITY-CPU-INPUTS5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场CPU准备入口) | 五场特征准备与独立验证能否复用原工具？ | 完成；5场28窗及另进程独立验证通过 | 实际5次特征／解码，120.43秒；验证0新增解码，0 CUDA／ASR／参考正文／评分 | 前端39检查及Lean已冻结；执行已授权5次Diarizen与28次MOSS及10次回放 |
+| [MOSS-IDENTITY-RESIDUAL-SUPPLY15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十五场联合供给预登记) | 原十场加固定五场能否供给1000条稳定性输入？ | 已预登记；25离线检查通过，未冻结／未统计 | 五场基线因越界输出停止，联合统计前提未满足；旧871条保持封存 | 先另登记输出协议恢复；完整基线与回放封存前不读取部分供给 |
+| [MOSS-IDENTITY-BASELINE5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否完成同契约默认基线及重放？ | 生成退出1；6次原生生成已保存，5窗协议通过，0完整会议／回放 | Bed011末窗336.883秒，输出继续到876.12秒；540个越界标题及不完整尾部；0重试／答案／评分 | 原失败与六份原始输出保留；剩余22次未调用，恢复须另登记放行 |
+| [DIARIZEN-IDENTITY-ACTIVITY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否提供同契约固定身份活动？ | 完成5/5并退出0；39检查及Lean通过 | 6673原生区间全部保留，1段裁去录音外0.134秒；独立复算一致；0 ASR／参考正文／评分 | 前端结果保留，不重跑；MOSS在第六窗输出协议停止；预测组数不是准确率 |
+| [MOSS-IDENTITY-CPU-INPUTS5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场CPU准备入口) | 五场特征准备与独立验证能否复用原工具？ | 完成；5场28窗及另进程独立验证通过 | 实际5次特征／解码，120.43秒；验证0新增解码，0 CUDA／ASR／参考正文／评分 | 缓存保留，不重新提取；后续MOSS协议失败由独立恢复任务承接 |
 | [MOSS-IDENTITY-INPUT-LOCK5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场补充会议的输入锁定) | 固定五场音频字节、28窗及评分文件名能否锁定？ | 完成退出0；47检查及通用Lean通过 | 5份音频双哈希一致，28核心窗全覆盖，37组评分文件名配对；0模型／特征／参考正文／评分 | 输入已锁；5次CPU准备＋5次Diarizen＋28次MOSS及10次缓存回放仍待明确放行 |
 | [MOSS-IDENTITY-SUPPLEMENT-SUPPLY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#补充五场会议的准备) | 能否固定另外五场开发会议及基线成本，补充原1000条实验？ | 完成退出0；29检查通过，5份音频头可用 | 开发候选36场中按原ID算法固定5场254.11分钟，预计28个MOSS窗；0新模型／答案／评分 | 另登记输入锁，请求5次CPU准备＋5次Diarizen＋28次MOSS及10次缓存回放；实际片段数未知 |
 | [MOSS-IDENTITY-RESIDUAL-SUPPLY10](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十场补词片段供给检查) | 十场完整基线能否按原规则准备1000条补词输入？ | 一次统计完成退出0；63检查通过，1000条供给门未过 | 10426区间中871条合法，缺129；763局部支持／100仅其他窗口／8无支持；选样0；0新模型／答案／评分 | 建议另登记补充开发会议，不放宽原规则；DiCoW与整会评分仍另放行 |
