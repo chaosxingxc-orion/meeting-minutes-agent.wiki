@@ -6,8 +6,9 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-IDENTITY-BASELINE5-TAIL-RECOVERY](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场录音外尾部恢复) | 保留录音内原文与六份原始结果，能否完成五场工程基线？ | 102检查、Lean与六份实际输出核验通过；V2生成运行中 | 6份复用已组装Bed011完整结果；前五窗不变，第六窗保留155段并排除540越界标题；22新调用开始，未封存 | 原生成失败及零模型前置失败保留；完成剩余窗后10次SDK回放；0答案／评分 |
-| [MOSS-IDENTITY-RESIDUAL-SUPPLY15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十五场联合供给预登记) | 原十场加固定五场能否供给1000条稳定性输入？ | 已预登记；25离线检查通过，未冻结／未统计 | 五场基线因越界输出停止，联合统计前提未满足；旧871条保持封存 | 先另登记输出协议恢复；完整基线与回放封存前不读取部分供给 |
+| [MOSS-IDENTITY-RESIDUAL-SUPPLY15-TAIL-RECOVERY](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#恢复后的十五场供给检查) | 固定十五场恢复基线能否供给1000条稳定性工具输入？ | 唯一统计退出0；35检查通过，1000条供给门通过 | 合法1113、固定1000，覆盖15场；旧871逐值复现；858当前相关窗口全支持／113仅全局／29无支持；0模型／答案／评分 | 准备1000条S0/S2/S3整会开发对照的预注册；DiCoW、音频准备及一次性评分另放行 |
+| [MOSS-IDENTITY-BASELINE5-TAIL-RECOVERY](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场录音外尾部恢复) | 保留录音内原文与六份原始结果，能否完成五场工程基线？ | 已封存退出0；28窗／5整会／10次SDK回放一致 | 6复用＋22新；28协议记录、1外部尾恢复、2终点交集；0重试／答案／评分；不是WER收益 | 原失败保留；恢复父接口供给审计已另登记，统一工程基线不变 |
+| [MOSS-IDENTITY-RESIDUAL-SUPPLY15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#十五场联合供给预登记) | 原十场加固定五场能否供给1000条稳定性输入？ | 原父接口保留，未冻结／未统计；25检查通过 | 原五场失败不改写，改由独立恢复父接口承接；旧871条仍封存 | 最新1113合法／1000选样结果见恢复版，不执行旧父接口或重复统计 |
 | [MOSS-IDENTITY-BASELINE5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否完成同契约默认基线及重放？ | 生成退出1；6次原生生成已保存，5窗协议通过，0完整会议／回放 | Bed011末窗336.883秒，输出继续到876.12秒；540个越界标题及不完整尾部；0重试／答案／评分 | 原失败与六份原始输出保留；剩余22次未调用，恢复须另登记放行 |
 | [DIARIZEN-IDENTITY-ACTIVITY5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场已授权基线运行) | 补充五场能否提供同契约固定身份活动？ | 完成5/5并退出0；39检查及Lean通过 | 6673原生区间全部保留，1段裁去录音外0.134秒；独立复算一致；0 ASR／参考正文／评分 | 前端结果保留，不重跑；MOSS在第六窗输出协议停止；预测组数不是准确率 |
 | [MOSS-IDENTITY-CPU-INPUTS5](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#五场CPU准备入口) | 五场特征准备与独立验证能否复用原工具？ | 完成；5场28窗及另进程独立验证通过 | 实际5次特征／解码，120.43秒；验证0新增解码，0 CUDA／ASR／参考正文／评分 | 缓存保留，不重新提取；后续MOSS协议失败由独立恢复任务承接 |
