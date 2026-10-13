@@ -386,4 +386,12 @@ Diarizen新任务已登记，39项离线检查通过。沿用原已审计的分�
 
 前端计划为 `docs/plans/2026-10-13-diarizen-identity-activity5.md`，证据目录为 `docs/checks/2026-10-13-diarizen-identity-activity5`。CPU准备实际5次解码／特征完成，耗时120.43秒，五场及28窗独立验证通过且0新增解码；CPU报告SHA256为 `db38ce1d7c0aa65d5b0073f3fa59d5e08bd18b280b4f2244125903206f9d287f`。前端39检查及Lean已冻结，来源锁为 `357030f4d3aab82fc16f49d343d480aedf37734d8e984dbd685161ef1022a630`。
 
-完整MOSS基线计划为 `docs/plans/2026-10-13-moss-identity-baseline5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-baseline5`。68项离线检查通过，包括五场实际SDK调度、28次合成接触和10次从空状态缓存回放；这不是28次真实生成已经完成。串行入口 `scripts/run_identity5_flight.py --authorized` 已启动，阶段顺序为前端run → MOSS freeze → generate → seal，各执行一次。前端首场正在运行，实际PID1012及启动回执已核验；该PID只代表此刻观察，后续状态须看进程及退出记录。调度证据与日志在 `docs/checks/2026-10-13-identity5-flight`。GPU不足或任何失败都停止，不重试、不进入评分；任务仍是开发基线准备，不是准确率结论或独立确认。
+完整MOSS基线计划为 `docs/plans/2026-10-13-moss-identity-baseline5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-baseline5`。68项离线检查通过，包括五场实际SDK调度、28次合成接触和10次从空状态缓存回放；这不是28次真实生成已经完成。串行入口 `scripts/run_identity5_flight.py --authorized` 已启动，阶段顺序为前端run → MOSS freeze → generate → seal，各执行一次。最新核验前端已完成Bed011与Bmr019，2/5场，第三场处理中；调度器及子进程仍在运行，未发现失败退出记录。调度证据与日志在 `docs/checks/2026-10-13-identity5-flight`。GPU不足或任何失败都停止，不重试、不进入评分；任务仍是开发基线准备，不是准确率结论或独立确认。
+
+## 十五场联合供给预登记
+
+原十场与预先固定的五场合计833.60分钟、91个核心窗口。本项直接复用十场供给审计代码，冻结核心至少1秒、前后各2秒上下文、工具输入不超过30秒及原身份支持定义。仍按说话人、时间及会议轮转，不依据文字、支持或答案选容易的片段。
+
+只有新五场28次生成和10次SDK回放完整封存后，才能锁定两批报告与源码哈希并执行唯一统计；不读取运行中的部分新供给。旧十场871条合法池必须逐值复现，任何漂移都停止。联合合法池至少1000条且每场都有片段，才导出恰好1000条；不足则导出零条，不继续按密度补会。
+
+25项离线检查通过，验证固定十五场、91窗、30份完整回放回执和旧池不变等接口。当前未冻结、未执行联合统计；0新增模型、音频、特征、参考正文和评分。供给通过仍不等于WER收益，也不放行DiCoW或三臂评分。计划为 `docs/plans/2026-10-13-moss-identity-residual-supply15.md`，入口为 `scripts/moss_identity_residual_supply15.py`。
