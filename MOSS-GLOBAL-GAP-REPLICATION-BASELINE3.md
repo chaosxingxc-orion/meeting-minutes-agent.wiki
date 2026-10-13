@@ -384,4 +384,6 @@ Diarizen新任务已登记，39项离线检查通过。沿用原已审计的分�
 
 顺序为CPU验证 → 五场Diarizen冻结／运行 → 前端退出 → MOSS冻结／28次生成 → 五场各两次缓存回放。Diarizen只在MOSS生成后绑定匿名身份，不进入提示词。新增参考正文读取与评分仍为0，DiCoW未放行。
 
-前端计划为 `docs/plans/2026-10-13-diarizen-identity-activity5.md`，证据目录为 `docs/checks/2026-10-13-diarizen-identity-activity5`。当前只是启动基线准备，不是方法效果或独立确认。
+前端计划为 `docs/plans/2026-10-13-diarizen-identity-activity5.md`，证据目录为 `docs/checks/2026-10-13-diarizen-identity-activity5`。CPU准备实际5次解码／特征完成，耗时120.43秒，五场及28窗独立验证通过且0新增解码；CPU报告SHA256为 `db38ce1d7c0aa65d5b0073f3fa59d5e08bd18b280b4f2244125903206f9d287f`。前端39检查及Lean已冻结，来源锁为 `357030f4d3aab82fc16f49d343d480aedf37734d8e984dbd685161ef1022a630`。
+
+完整MOSS基线计划为 `docs/plans/2026-10-13-moss-identity-baseline5.md`，证据目录为 `docs/checks/2026-10-13-moss-identity-baseline5`。68项离线检查通过，包括五场实际SDK调度、28次合成接触和10次从空状态缓存回放；这不是28次真实生成已经完成。串行入口 `scripts/run_identity5_flight.py --authorized` 将按前端run → MOSS freeze → generate → seal执行一次，各阶段保存PID、日志和退出码。GPU不足或任何失败都停止，不重试、不进入评分；任务仍是开发基线准备，不是准确率结论或独立确认。
