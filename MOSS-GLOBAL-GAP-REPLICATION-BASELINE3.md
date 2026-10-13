@@ -374,4 +374,14 @@ Bmr007整会文件SHA256为 `39833ee6d77f060c8a86e067c7f84e326ab7b5a1c414278d14f
 
 当前只有入口实现和离线测试，尚未提取真实特征，也未调用模型、读取参考正文或评分。来源冻结完成后继续等明确放行，不把配置的5次预算当作授权。5次Diarizen、28次MOSS及10次缓存回放仍属后续阶段，DiCoW和评分不在该预算内。
 
-方案为 `docs/plans/2026-10-13-moss-identity-cpu-inputs5.md`，入口为 `scripts/prepare_moss_identity_inputs5.py`。证据目录为 `docs/checks/2026-10-13-moss-identity-cpu-inputs5`。2026年10月13日来源冻结已完成，63项离线检查再次通过；源码锁SHA256为 `7f39d10c1e6fe8fec28421388b186bec2d083a31d2c2988694b51952968f186b`。授权状态仍为等待明确放行，实际准备启动回执及工作目录均不存在；不是真实特征已完成，也没有新WER或bad case。
+方案为 `docs/plans/2026-10-13-moss-identity-cpu-inputs5.md`，入口为 `scripts/prepare_moss_identity_inputs5.py`。证据目录为 `docs/checks/2026-10-13-moss-identity-cpu-inputs5`。来源冻结完成，63项离线检查通过；源码锁SHA256为 `7f39d10c1e6fe8fec28421388b186bec2d083a31d2c2988694b51952968f186b`。原源码锁保存的是放行前状态，不改写历史回执。2026年10月13日用户已确认5次CPU准备、5次Diarizen、28次MOSS和10次缓存回放，CPU准备五场及28窗已完成，正执行另进程独立验证；仍没有新WER或bad case。
+
+## 五场已授权基线运行
+
+2026年10月13日用户已明确确认上述预算。五场ICSI训练角色开发会议、254.11分钟及28窗不变，原十场不重复。实际CPU准备已完成5次特征与5次解码，共28窗，另进程独立验证进行中。
+
+Diarizen新任务已登记，39项离线检查通过。沿用原已审计的分段和speaker embedding权重、源码、专用Conda及种子0；保存每场原生RTTM与成本，并按同一录音域交集规则派生活动。已有Lean保证录音内查询交集不变，不保证声学身份正确。GPU容量不足会停止并请求协调，不停止其他任务。
+
+顺序为CPU验证 → 五场Diarizen冻结／运行 → 前端退出 → MOSS冻结／28次生成 → 五场各两次缓存回放。Diarizen只在MOSS生成后绑定匿名身份，不进入提示词。新增参考正文读取与评分仍为0，DiCoW未放行。
+
+前端计划为 `docs/plans/2026-10-13-diarizen-identity-activity5.md`，证据目录为 `docs/checks/2026-10-13-diarizen-identity-activity5`。当前只是启动基线准备，不是方法效果或独立确认。
