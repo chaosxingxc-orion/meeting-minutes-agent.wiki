@@ -6,7 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-NATIVE-OWNERSHIP-CPU-ISOLATED-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 保留原特征计算，仅隔离进程能否恢复剩余两场？ | 新提案已登记，未实现／授权／运行 | 不拆fbank、不改模型输入，复用首场；拟新增最多2次CPU准备及三场独立验证 | 资源和入口验证后须直接放行；隔离不保证单场峰值安全，原失败不重试 |
+| [MOSS-NATIVE-OWNERSHIP-CPU-ISOLATED-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#逐场隔离恢复的首场验证) | 保留原特征计算，仅隔离进程能否恢复剩余两场？ | 已授权；缓存已回收，Bed017完整＋4窗独立核验通过退出0；新入口24测试通过并冻结 | 1／3场验证完成；实际资源检查退出1，在准备前拒绝，0新增准备／ASR／评分，不改变特征算法 | Windows物理4.4／虚拟5.7 GiB低于保守8／12 GiB前置；需协调宿主机内存，再逐场处理剩余两场 |
 | [MOSS-FBANK-BATCH-EQUIVALENCE-SYNTHETIC](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 分批提取能否保持全部特征字段逐值不变？ | 精确等价失败：14接口通过／4真实函数对照失败；后续18拒绝回归通过，Lean条件命题通过 | 四组input_features均漂移；0会议／权重／ASR／参考／评分；回归绿不代表等价成功 | 当前分批方案停止，不放松容差；转向保持原计算的逐场隔离提案，真实恢复另放行 |
 | [MOSS-NATIVE-OWNERSHIP-CPU-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 如何复用首场缓存、降低峰值并完成另外两场？ | 分批变体的合成精确门失败，当前提案停止，0真实恢复 | 原CPU失败和Bed017缓存保留；不能用批大小变化冒充相同特征 | 改由保持原计算的隔离提案承接；不重入旧入口、不放松等价门 |
 | [DIARIZEN-NATIVE-OWNERSHIP-ACTIVITY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 新三场能否执行原固定前端？ | 三场方案／适配草稿已登记；未测试、冻结或运行 | 直接复用原五场预测与录音域转换；CPU前置未通过，0前端／ASR／评分 | 先完成独立CPU恢复与验证，再冻结实际前端入口；不把草稿当已验证 |
