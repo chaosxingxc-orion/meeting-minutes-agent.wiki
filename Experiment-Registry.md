@@ -6,10 +6,11 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-NATIVE-OWNERSHIP-CPU-ISOLATED-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#逐场隔离恢复的首场验证) | 保留原特征计算，仅隔离进程能否恢复剩余两场？ | 已授权；缓存已回收，Bed017完整＋4窗独立核验通过退出0；新入口24测试通过并冻结 | 1／3场验证完成；实际资源检查退出1，在准备前拒绝，0新增准备／ASR／评分，不改变特征算法 | Windows物理4.4／虚拟5.7 GiB低于保守8／12 GiB前置；需协调宿主机内存，再逐场处理剩余两场 |
+| [MOSS-NATIVE-OWNERSHIP-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#三场说话人前端完成) | 新三场能否建立原默认MOSS完整系统基线？ | 配置／中文计划登记，15窗输入和三场前端齐备，适配入口待实现及冻结 | 原预算15生成＋6回放；不重提特征，不读参考；0 MOSS／回放／评分 | 先完成入口检查；可用GPU约16.9 GiB，需达到原20 GiB前置后才运行 |
+| [MOSS-NATIVE-OWNERSHIP-CPU-ISOLATED-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#原特征计算的三场恢复完成) | 保留原特征计算，仅隔离进程能否恢复剩余两场？ | 完成：新增两场准备及核验均退出0，三场15窗全部独立核验通过 | 新增2准备／2解码、复用1场；原中断尝试未知，不拆fbank；CPU阶段0 ASR／参考／评分 | CPU输入前置已关闭，按原授权冻结并执行3次Diarizen，再15次MOSS及6次完整回放 |
 | [MOSS-FBANK-BATCH-EQUIVALENCE-SYNTHETIC](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 分批提取能否保持全部特征字段逐值不变？ | 精确等价失败：14接口通过／4真实函数对照失败；后续18拒绝回归通过，Lean条件命题通过 | 四组input_features均漂移；0会议／权重／ASR／参考／评分；回归绿不代表等价成功 | 当前分批方案停止，不放松容差；转向保持原计算的逐场隔离提案，真实恢复另放行 |
 | [MOSS-NATIVE-OWNERSHIP-CPU-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 如何复用首场缓存、降低峰值并完成另外两场？ | 分批变体的合成精确门失败，当前提案停止，0真实恢复 | 原CPU失败和Bed017缓存保留；不能用批大小变化冒充相同特征 | 改由保持原计算的隔离提案承接；不重入旧入口、不放松等价门 |
-| [DIARIZEN-NATIVE-OWNERSHIP-ACTIVITY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 新三场能否执行原固定前端？ | 三场方案／适配草稿已登记；未测试、冻结或运行 | 直接复用原五场预测与录音域转换；CPU前置未通过，0前端／ASR／评分 | 先完成独立CPU恢复与验证，再冻结实际前端入口；不把草稿当已验证 |
+| [DIARIZEN-NATIVE-OWNERSHIP-ACTIVITY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#三场说话人前端完成) | 新三场能否执行原固定前端？ | 完成3整会任务／3初始化，退出0；62测试和Lean通过，399来源冻结 | 预测7／9／5组；1／0／0录音域裁剪独立复算通过；0 ASR／参考／评分，不代表speaker准确率 | 前端预算已用完；承接上方15次MOSS基线，不重跑前端或据组数宣称收益 |
 | [MOSS-NATIVE-OWNERSHIP-CPU-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 新三场能否通过复用工具执行CPU缓存并独立验证？ | 已获准并启动；保存Bed017后启动器退出1、WSL异常重启，原失败封存 | 首场完整＋4窗哈希通过；整批及独立验证未完成，尝试总数未知；0Diarizen／MOSS／回放／参考／评分 | 不重试；独立低峰值恢复提案见上行，原15次MOSS及6回放预算未使用 |
 | [MOSS-NATIVE-OWNERSHIP-INPUT-LOCK3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4三场完整输入锁) | 新三场的完整音频字节及评分文件名能否固定？ | 完成退出0；44测试与已有Lean覆盖证明通过，73来源不变 | 3份录音双哈希、15窗完整覆盖、19组Word／Segment文件名配对；约607 MB最终特征估计，不是峰值内存 | 后续预算已放行，但CPU中断阻止前端／ASR；恢复另放行，100目标仍未知，工具和评分另登记 |
 | [MOSS-NATIVE-OWNERSHIP-PROSPECTIVE-SUPPLY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4新开发会议供给) | 能否准备未参与S4构造的三场训练开发会议？ | 完成退出0；16测试通过，81来源不变，3音频头可读 | 未被现有MOSS配置声明的开发供给31场，固定Bed017／Bmr027／Bro026共145.47分钟；0模型／参考／评分 | 三场完整输入锁已完成，见上行；不保证100工具目标，不称独立确认；实际运行另放行 |
