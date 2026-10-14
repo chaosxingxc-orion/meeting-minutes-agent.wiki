@@ -6,6 +6,7 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
+| [MOSS-NATIVE-OWNERSHIP-CPU-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu执行入口) | 新三场能否通过复用工具执行CPU缓存并独立验证？ | 入口冻结退出0；28新测试／75合并测试通过，105来源固定 | 缺少直接人类回执时，即使传执行开关也拒绝加载处理器／波形；真实准备与验证标记、缓存均不存在 | 预算3次CPU准备／3次解码／15窗，0ASR／CUDA／参考／评分；实际运行等待新授权 |
 | [MOSS-NATIVE-OWNERSHIP-INPUT-LOCK3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4三场完整输入锁) | 新三场的完整音频字节及评分文件名能否固定？ | 完成退出0；44测试与已有Lean覆盖证明通过，73来源不变 | 3份录音双哈希、15窗完整覆盖、19组Word／Segment文件名配对；约607 MB特征估计，0模型／参考正文 | 待放行3次CPU准备、3次Diarizen、15次MOSS及6次基线回放；100目标供给未知，工具和评分另登记 |
 | [MOSS-NATIVE-OWNERSHIP-PROSPECTIVE-SUPPLY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4新开发会议供给) | 能否准备未参与S4构造的三场训练开发会议？ | 完成退出0；16测试通过，81来源不变，3音频头可读 | 未被现有MOSS配置声明的开发供给31场，固定Bed017／Bmr027／Bro026共145.47分钟；0模型／参考／评分 | 三场完整输入锁已完成，见上行；不保证100工具目标，不称独立确认；实际运行另放行 |
 | [MOSS-NATIVE-OWNERSHIP-SEALED-READ15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4十五场整会评分结果) | S4实例归属合并是否降低完整15场的词错？ | 已获准并完成唯一15包／45指标，退出0；40来源及旧分数核验不变 | 对S3普通／cp／近似ORC少5／2／1错，普通5场改善10场持平，增量门通过；对S0少307普通错但Bro008仍+2，原逐场门失败 | 0新模型／音频／SDK／旧臂重评；只算已消费开发构造，不晋级；先审计新开发供给再登记约100条完整delta |
