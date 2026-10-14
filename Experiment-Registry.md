@@ -6,8 +6,10 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-NATIVE-OWNERSHIP-CPU-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu执行入口) | 新三场能否通过复用工具执行CPU缓存并独立验证？ | 入口冻结退出0；28新测试／75合并测试通过，105来源固定 | 缺少直接人类回执时，即使传执行开关也拒绝加载处理器／波形；真实准备与验证标记、缓存均不存在 | 预算3次CPU准备／3次解码／15窗，0ASR／CUDA／参考／评分；实际运行等待新授权 |
-| [MOSS-NATIVE-OWNERSHIP-INPUT-LOCK3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4三场完整输入锁) | 新三场的完整音频字节及评分文件名能否固定？ | 完成退出0；44测试与已有Lean覆盖证明通过，73来源不变 | 3份录音双哈希、15窗完整覆盖、19组Word／Segment文件名配对；约607 MB特征估计，0模型／参考正文 | 待放行3次CPU准备、3次Diarizen、15次MOSS及6次基线回放；100目标供给未知，工具和评分另登记 |
+| [MOSS-NATIVE-OWNERSHIP-CPU-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 如何复用首场缓存、降低峰值并完成另外两场？ | 独立恢复提案已登记，未实现／测试／放行 | 拟复用Bed017，最多新增2次CPU准备；先精确等价检查，分批fbank及逐场进程隔离；无新运行 | 等待直接恢复授权；若不能逐值等价就停止；旧失败保留，不能重复原入口 |
+| [DIARIZEN-NATIVE-OWNERSHIP-ACTIVITY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 新三场能否执行原固定前端？ | 三场方案／适配草稿已登记；未测试、冻结或运行 | 直接复用原五场预测与录音域转换；CPU前置未通过，0前端／ASR／评分 | 先完成独立CPU恢复与验证，再冻结实际前端入口；不把草稿当已验证 |
+| [MOSS-NATIVE-OWNERSHIP-CPU-INPUTS3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#新三场cpu中断与恢复提案) | 新三场能否通过复用工具执行CPU缓存并独立验证？ | 已获准并启动；保存Bed017后启动器退出1、WSL异常重启，原失败封存 | 首场完整＋4窗哈希通过；整批及独立验证未完成，尝试总数未知；0Diarizen／MOSS／回放／参考／评分 | 不重试；独立低峰值恢复提案见上行，原15次MOSS及6回放预算未使用 |
+| [MOSS-NATIVE-OWNERSHIP-INPUT-LOCK3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4三场完整输入锁) | 新三场的完整音频字节及评分文件名能否固定？ | 完成退出0；44测试与已有Lean覆盖证明通过，73来源不变 | 3份录音双哈希、15窗完整覆盖、19组Word／Segment文件名配对；约607 MB最终特征估计，不是峰值内存 | 后续预算已放行，但CPU中断阻止前端／ASR；恢复另放行，100目标仍未知，工具和评分另登记 |
 | [MOSS-NATIVE-OWNERSHIP-PROSPECTIVE-SUPPLY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4新开发会议供给) | 能否准备未参与S4构造的三场训练开发会议？ | 完成退出0；16测试通过，81来源不变，3音频头可读 | 未被现有MOSS配置声明的开发供给31场，固定Bed017／Bmr027／Bro026共145.47分钟；0模型／参考／评分 | 三场完整输入锁已完成，见上行；不保证100工具目标，不称独立确认；实际运行另放行 |
 | [MOSS-NATIVE-OWNERSHIP-SEALED-READ15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#s4十五场整会评分结果) | S4实例归属合并是否降低完整15场的词错？ | 已获准并完成唯一15包／45指标，退出0；40来源及旧分数核验不变 | 对S3普通／cp／近似ORC少5／2／1错，普通5场改善10场持平，增量门通过；对S0少307普通错但Bro008仍+2，原逐场门失败 | 0新模型／音频／SDK／旧臂重评；只算已消费开发构造，不晋级；先审计新开发供给再登记约100条完整delta |
 | [MOSS-NATIVE-OWNERSHIP-SHADOW15](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#实例归属影子系统与评分准备) | 实例归属检查能否成为可复现的完整S4影子系统？ | 42测试与Lean通过；15场30次新阶段双跑一致，封存退出0 | 抑制13新增／保留217；12,144基线不变，14,088前缀＋230新步＝14,318；本工程阶段0模型／音频／参考／评分 | 整会输出和完整session已封存；后续独立评分已完成，效果见上行，不改原工程记录 |
