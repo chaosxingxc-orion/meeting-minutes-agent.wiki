@@ -6,7 +6,8 @@
 
 | ID | 研究问题 | 状态 | 当前结论 | 下一步 |
 |---|---|---|---|---|
-| [MOSS-NATIVE-OWNERSHIP-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#moss入口已固定但还没有实际转写) | 新三场能否建立原默认MOSS完整系统基线？ | 入口完成；120离线检查及Lean通过，764来源固定；实际显存前置拒绝启动 | 三场15窗及前端齐备；0模型／实际回放／参考／评分，原15＋6预算未消耗 | 等待空闲GPU达到20 GiB，当前约7.7；只运行冻结flight，不改参数或重算特征 |
+| [MOSS-NATIVE-OWNERSHIP-CURL-MIGRATION3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#系统更新后的恢复检查) | Ubuntu更新后能否保留原基线并恢复启动入口？ | 已冻结；173项离线检查通过，独立进程核验退出0；只接受指定curl更新，其余763项不变 | 原锁保留，新旧入口共用15生成加6回放预算；0真实模型／回放／参考／评分 | 当前约7.7 GiB空闲，达到20 GiB后运行迁移入口flight；不重冻或重跑CPU及前端 |
+| [MOSS-NATIVE-OWNERSHIP-BASELINE3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#moss入口已固定但还没有实际转写) | 新三场能否建立原默认MOSS完整系统基线？ | 原入口冻结保留；系统curl更新由上行迁移入口承接，原120检查与Lean记录不改 | 三场15窗及前端齐备；0模型／实际回放／参考／评分，原15＋6预算未消耗 | 使用上行迁移入口并等待20 GiB空闲显存；不直接重冻原入口或重算特征 |
 | [MOSS-NATIVE-OWNERSHIP-CPU-ISOLATED-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#原特征计算的三场恢复完成) | 保留原特征计算，仅隔离进程能否恢复剩余两场？ | 完成：新增两场准备及核验均退出0，三场15窗全部独立核验通过 | 新增2准备／2解码、复用1场；原中断尝试未知，不拆fbank；CPU阶段0 ASR／参考／评分 | CPU输入前置已关闭，按原授权冻结并执行3次Diarizen，再15次MOSS及6次完整回放 |
 | [MOSS-FBANK-BATCH-EQUIVALENCE-SYNTHETIC](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 分批提取能否保持全部特征字段逐值不变？ | 精确等价失败：14接口通过／4真实函数对照失败；后续18拒绝回归通过，Lean条件命题通过 | 四组input_features均漂移；0会议／权重／ASR／参考／评分；回归绿不代表等价成功 | 当前分批方案停止，不放松容差；转向保持原计算的逐场隔离提案，真实恢复另放行 |
 | [MOSS-NATIVE-OWNERSHIP-CPU-RECOVERY3](MOSS-GLOBAL-GAP-REPLICATION-BASELINE3.md#特征分批合成等价检查) | 如何复用首场缓存、降低峰值并完成另外两场？ | 分批变体的合成精确门失败，当前提案停止，0真实恢复 | 原CPU失败和Bed017缓存保留；不能用批大小变化冒充相同特征 | 改由保持原计算的隔离提案承接；不重入旧入口、不放松等价门 |
